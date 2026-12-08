@@ -1,0 +1,163 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+
+% Okabe-Ito colorblind-safe publication palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiPurpleBg}{HTML}{FAF1F6}
+\definecolor{oiGold}{HTML}{B87D00}
+\definecolor{oiGoldBg}{HTML}{FDF8EA}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.8}{11.5}\selectfont\bfseries #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.5}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.15pt, rounded corners=3pt},
+  lblpill/.style={
+    font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
+    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+  },
+  box/.style={
+    draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
+    inner sep=6.5pt, align=center
+  },
+  hdr/.style={
+    font=\rmfamily\fontsize{10.2}{12}\selectfont\bfseries, anchor=west
+  },
+  layerframe/.style={
+    draw=#1, fill=#1Bg!38!white, line width=1.15pt, dashed, rounded corners=5pt,
+    inner sep=10pt
+  }
+]
+
+% =====================================================================
+% UPPER SCIENTIFIC LAYER: 4 equal-width cards (4.10cm), uniform 0.85cm gaps
+% =====================================================================
+\node[box=oiBlue, text width=4.10cm, minimum height=2.20cm] (u1) at (0, 0) {
+  \btitle{Contract \& Closure}\\[4pt]
+  Service $s \in \mathcal{I}$, $C_s = \{r_j\}$\\
+  Acyclic $\mathrm{Dep}_C(r)$ \&\\
+  strict business gate $b_k$
+};
+
+\node[box=oiBlue, text width=4.10cm, minimum height=2.20cm, right=1.05cm of u1] (u2) {
+  \btitle{Admission Guard $\alpha_C$}\\[4pt]
+  Subject $s(e)=s$, source $p(e)$,\\
+  integrity $h(e)$, freshness\\
+  window $t \in \mathcal{V}(e) = [t_o, t_x]$
+};
+
+\node[box=oiPurple, text width=4.20cm, minimum height=2.20cm, right=1.05cm of u2] (u3) {
+  \btitle{Six-State Lattice $\mathcal{S}$}\\[4pt]
+  Affirmative $\prec$ Incomplete $\prec$\\
+  Control Failure $\prec$ Expired $\prec$\\
+  Conflicting;\; $\varnothing \to$ Untested
+};
+
+\node[box=oiBlue, text width=4.10cm, minimum height=2.20cm, right=1.05cm of u3] (u4) {
+  \btitle{Exposure Estimands}\\[4pt]
+  Matched $\overline{X}^{\mathrm{exp}}_\pi$ ($\le H - T_d$),\\
+  KM $\widehat{S}_\pi(u)$, $\tau$-RMST $\widehat{\mu}_\pi(\tau)$\\
+  without dominance claims
+};
+
+\draw[oarr, oiSlate] (u1.east) -- (u2.west);
+\draw[oarr, oiSlate] (u2.east) -- (u3.west);
+\draw[oarr, oiBlue]  (u3.east) -- (u4.west);
+
+\node[hdr, text=oiBlue] (Utitle) at ($(u1.north west) + (0, 0.44cm)$)
+  {Upper Scientific Layer: Typed Validity Algebra, Obligation Closure \& Exposure Estimands};
+\node[font=\rmfamily\fontsize{8.8}{10.4}\selectfont, text=oiSlate, anchor=east] (Unote)
+  at ($(u4.north east) + (0, 0.44cm)$)
+  {vs.\ Static Checklists \& Fixed-TTL};
+
+\begin{scope}[on background layer]
+  \node[layerframe=oiBlue, fit=(Utitle)(Unote)(u1)(u2)(u3)(u4)] (Ubox) {};
+\end{scope}
+
+% =====================================================================
+% LOWER ENGINEERING LAYER: 4 flush cards aligned column-for-column below u1..u4
+% =====================================================================
+\node[box=oiGreen, text width=4.10cm, minimum height=2.20cm, below=2.35cm of u1] (l1) {
+  \btitle{Telemetry Collector $E$}\\[4pt]
+  Submitted multiset $e_i$:\\
+  $(a, v, s, t_o, t_x, p, h)$\\
+  Unrelated $s(e)\neq s$ filtered
+};
+
+\node[box=oiGold, text width=4.10cm, minimum height=2.20cm, below=2.35cm of u2] (l2) {
+  \btitle{Configured Guard Pipeline}\\[4pt]
+  Subject slice $E_s$, trust\\
+  checks, consistency across\\
+  multiple records, $t$ check
+};
+
+\node[box=oiGreen, text width=4.20cm, minimum height=2.20cm, below=2.35cm of u3] (l3) {
+  \btitle{Reason-Preserving Engine}\\[4pt]
+  Alg.~1: $\max_{\prec} Z$ + full\\
+  reason set $R(C,E,t)$\\
+  Fail-closed non-affirmation
+};
+
+\node[box=oiOrange, text width=4.10cm, minimum height=2.20cm, below=2.35cm of u4] (l4) {
+  \btitle{Observation Scheduler $\pi$}\\[4pt]
+  Fixed TTL vs.\ Periodic\\
+  Polling ($h$) vs.\ Event-Aware\\
+  Emits time-indexed $A_\pi(t)$
+};
+
+\draw[oarr, oiSlate] (l1.east) -- (l2.west);
+\draw[oarr, oiSlate] (l2.east) -- (l3.west);
+\draw[oarr, oiGreen] (l3.east) -- (l4.west);
+
+\node[hdr, text=oiGreen] (Ltitle) at ($(l1.south west) + (0, -0.44cm)$)
+  {Lower Engineering Layer: Telemetry Collector, Guards \& Observation Scheduler};
+\node[font=\rmfamily\fontsize{8.8}{10.4}\selectfont, text=oiSlate, anchor=east] (Lnote)
+  at ($(l4.south east) + (0, -0.44cm)$)
+  {Disabled guards do not certify cryptographic provenance};
+
+\begin{scope}[on background layer]
+  \node[layerframe=oiGreen, fit=(Ltitle)(Lnote)(l1)(l2)(l3)(l4)] (Lbox) {};
+\end{scope}
+
+% =====================================================================
+% DASHED INFORMATION BOUNDARY & VERTICAL ORTHOGONAL CONNECTORS
+% =====================================================================
+\coordinate (midY) at ($(Ubox.south)!0.50!(Lbox.north)$);
+\draw[oiSlate!75, dotted, line width=1.15pt]
+  (Ubox.west |- midY) -- (Ubox.east |- midY);
+
+\coordinate (gap23) at ($(u2.east)!0.50!(u3.west)$);
+\node[lblpill, text=oiSlate, draw=oiSlate!60, line width=0.65pt]
+  at (gap23 |- midY) {Info.\ Boundary\\$W_t$ vs.\ $E_s$};
+
+\draw[oarr, oiBlue] (u1.south) -- (l1.north);
+\node[lblpill, text=oiBlue] at (u1.south |- midY) {Contract $C_s, \mathcal{R}_s$};
+
+\draw[oarr, oiGreen] (l2.north) -- (u2.south);
+\node[lblpill, text=oiGreen] at (u2.south |- midY) {Admitted $E_j(C_s, t)$};
+
+\draw[oarr, oiPurple, dashed] (u3.south) -- (l3.north);
+\node[lblpill, text=oiPurple] at (u3.south |- midY) {State $\max_{\prec}$ \& $R$};
+
+\draw[oarr, oiOrange, dashed] (l4.north) -- (u4.south);
+\node[lblpill, text=oiOrange] at (u4.south |- midY) {Censored $X_\pi, \delta_\pi$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,1357 @@
+{
+  "status": "EXECUTED_P3_KAPLAN_MEIER_DIAGNOSTIC",
+  "horizon_seconds": 0.7,
+  "methods": {
+    "fixed-ttl": {
+      "n": 180,
+      "events": 73,
+      "censor_rate": 0.5944444444444444,
+      "median_tts_seconds": 0.1842466771477465,
+      "rmst_seconds": 0.3508415345786753,
+      "curve": [
+        {
+          "time_seconds": 0.0009305638084734502,
+          "survival": 0.9944444444444445,
+          "at_risk": 180.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.006916396576473249,
+          "survival": 0.9888888888888888,
+          "at_risk": 179.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.007327653532154033,
+          "survival": 0.9833333333333333,
+          "at_risk": 178.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.014370328264788457,
+          "survival": 0.9777142857142858,
+          "at_risk": 175.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01474097045785494,
+          "survival": 0.9720952380952381,
+          "at_risk": 174.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.015768901416859493,
+          "survival": 0.9664435215946844,
+          "at_risk": 172.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.015842040709817762,
+          "survival": 0.9607918050941308,
+          "at_risk": 171.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01606827973414804,
+          "survival": 0.955140088593577,
+          "at_risk": 170.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.018225012789299333,
+          "survival": 0.9494883720930233,
+          "at_risk": 169.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01837728286732221,
+          "survival": 0.9438366555924695,
+          "at_risk": 168.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02281645399159149,
+          "survival": 0.9380462466624544,
+          "at_risk": 163.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.024102494498292493,
+          "survival": 0.9322558377324393,
+          "at_risk": 162.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.024912408188339286,
+          "survival": 0.9264654288024241,
+          "at_risk": 161.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.025398650398071654,
+          "survival": 0.920675019872409,
+          "at_risk": 160.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02853812047646953,
+          "survival": 0.9148846109423938,
+          "at_risk": 159.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.03592658747460287,
+          "survival": 0.9090199660004554,
+          "at_risk": 156.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.041298197714891294,
+          "survival": 0.9029191608595127,
+          "at_risk": 149.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04153660684680083,
+          "survival": 0.89681835571857,
+          "at_risk": 148.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04221969326349084,
+          "survival": 0.8907175505776274,
+          "at_risk": 147.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.042504094171270324,
+          "survival": 0.8846167454366847,
+          "at_risk": 146.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04257176029497245,
+          "survival": 0.878515940295742,
+          "at_risk": 145.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04570083565107819,
+          "survival": 0.8723724721817857,
+          "at_risk": 143.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05462406116697738,
+          "survival": 0.8658622298520708,
+          "at_risk": 134.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05527832132865329,
+          "survival": 0.859351987522356,
+          "at_risk": 133.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.055783847378612195,
+          "survival": 0.8528417451926411,
+          "at_risk": 132.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06030409468690001,
+          "survival": 0.8462305688733183,
+          "at_risk": 129.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06556558315120031,
+          "survival": 0.8394607243223318,
+          "at_risk": 125.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06830509490379089,
+          "survival": 0.8326908797713453,
+          "at_risk": 124.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06997931372696076,
+          "survival": 0.8258655446912523,
+          "at_risk": 122.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.070817586641171,
+          "survival": 0.8190402096111593,
+          "at_risk": 121.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0718193623033957,
+          "survival": 0.8122148745310663,
+          "at_risk": 120.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07289869604249999,
+          "survival": 0.8053895394509734,
+          "at_risk": 119.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07859284580597753,
+          "survival": 0.7983247189294735,
+          "at_risk": 114.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08279798582795433,
+          "survival": 0.7911968196533176,
+          "at_risk": 112.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09119178091632696,
+          "survival": 0.7839381332344798,
+          "at_risk": 109.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09324812014112688,
+          "survival": 0.776679446815642,
+          "at_risk": 108.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0972796597845677,
+          "survival": 0.7692824997031121,
+          "at_risk": 105.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09857738424874846,
+          "survival": 0.7617405144119052,
+          "at_risk": 102.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0986258482518827,
+          "survival": 0.7541985291206982,
+          "at_risk": 101.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1008405867216901,
+          "survival": 0.7466565438294912,
+          "at_risk": 100.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1043970695174593,
+          "survival": 0.7389590536869192,
+          "at_risk": 97.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.11175284351434617,
+          "survival": 0.731097787158335,
+          "at_risk": 94.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.11188898401641983,
+          "survival": 0.7232365206297507,
+          "at_risk": 93.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.12470428616187285,
+          "survival": 0.7149234571742363,
+          "at_risk": 87.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.12616203493845524,
+          "survival": 0.7065125929721865,
+          "at_risk": 85.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1280439485913562,
+          "survival": 0.6977902152811718,
+          "at_risk": 81.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1313603571038256,
+          "survival": 0.6889574277459671,
+          "at_risk": 79.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.13181829324933286,
+          "survival": 0.6801246402107625,
+          "at_risk": 78.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1410556750411172,
+          "survival": 0.671056311674619,
+          "at_risk": 75.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.14773610095737089,
+          "survival": 0.6616048143270892,
+          "at_risk": 71.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1483868623088026,
+          "survival": 0.6521533169795594,
+          "at_risk": 70.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.15465683714717787,
+          "survival": 0.6424196853828494,
+          "at_risk": 67.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.16024214680926835,
+          "survival": 0.6322225475196297,
+          "at_risk": 63.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.16227162127979594,
+          "survival": 0.6218582434619309,
+          "at_risk": 61.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.16413109860007807,
+          "survival": 0.611493939404232,
+          "at_risk": 60.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.16526250249024688,
+          "survival": 0.6011296353465332,
+          "at_risk": 59.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1663404645951833,
+          "survival": 0.5907653312888343,
+          "at_risk": 58.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.17063446080596,
+          "survival": 0.5798252325612634,
+          "at_risk": 54.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.17070295577484806,
+          "survival": 0.5688851338336924,
+          "at_risk": 53.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.17181117435979365,
+          "survival": 0.5579450351061214,
+          "at_risk": 52.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.17208036579921482,
+          "survival": 0.5470049363785503,
+          "at_risk": 51.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.17542550449117883,
+          "survival": 0.5360648376509792,
+          "at_risk": 50.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1775385915467127,
+          "survival": 0.5248968201999171,
+          "at_risk": 48.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.18015140279659414,
+          "survival": 0.513728802748855,
+          "at_risk": 47.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1835040816401955,
+          "survival": 0.5020531481409265,
+          "at_risk": 44.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1842466771477465,
+          "survival": 0.48980794940578193,
+          "at_risk": 41.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.18485754605788007,
+          "survival": 0.47756275067063736,
+          "at_risk": 40.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.18629162945628575,
+          "survival": 0.4653175519354928,
+          "at_risk": 39.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.18747958832996314,
+          "survival": 0.4530723532003483,
+          "at_risk": 38.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.18951238470192439,
+          "survival": 0.44082715446520376,
+          "at_risk": 37.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.19100446781072278,
+          "survival": 0.42823209290905506,
+          "at_risk": 35.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.195825965938699,
+          "survival": 0.41484984000564706,
+          "at_risk": 32.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.1995068394031927,
+          "survival": 0.4014675871022391,
+          "at_risk": 31.0,
+          "events": 1.0
+        }
+      ],
+      "rmst_bootstrap_95_ci_seconds": [
+        0.2924874048669299,
+        0.4035085973415442
+      ],
+      "events_per_second_at_risk": 3.286243568589006
+    },
+    "periodic-poll": {
+      "n": 180,
+      "events": 139,
+      "censor_rate": 0.22777777777777775,
+      "median_tts_seconds": 0.06227162127979596,
+      "rmst_seconds": 0.05718554582880307,
+      "curve": [
+        {
+          "time_seconds": 0.0008405867216901286,
+          "survival": 0.9944444444444445,
+          "at_risk": 180.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0009305638084734502,
+          "survival": 0.9888888888888888,
+          "at_risk": 179.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0021664787809964614,
+          "survival": 0.9833333333333333,
+          "at_risk": 178.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0038485446496041575,
+          "survival": 0.9777777777777777,
+          "at_risk": 177.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.003991117555738666,
+          "survival": 0.9722222222222221,
+          "at_risk": 176.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.004397069517459329,
+          "survival": 0.9666666666666666,
+          "at_risk": 175.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.006260666338421705,
+          "survival": 0.9611111111111109,
+          "at_risk": 174.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.006916396576473249,
+          "survival": 0.9555555555555553,
+          "at_risk": 173.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.007327653532154033,
+          "survival": 0.9499999999999997,
+          "at_risk": 172.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.008624800284578849,
+          "survival": 0.9444117647058821,
+          "at_risk": 170.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01025464900635753,
+          "survival": 0.9388235294117644,
+          "at_risk": 169.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.010339447186036743,
+          "survival": 0.9332352941176467,
+          "at_risk": 168.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.010622309587560719,
+          "survival": 0.927647058823529,
+          "at_risk": 167.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01175284351434619,
+          "survival": 0.9220588235294115,
+          "at_risk": 166.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.011888984016419857,
+          "survival": 0.9164705882352938,
+          "at_risk": 165.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.012844916130015815,
+          "survival": 0.9108823529411761,
+          "at_risk": 164.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01356720595904004,
+          "survival": 0.9052941176470586,
+          "at_risk": 163.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.013716293509839161,
+          "survival": 0.8997058823529409,
+          "at_risk": 162.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.014370328264788457,
+          "survival": 0.894082720588235,
+          "at_risk": 160.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01474097045785494,
+          "survival": 0.8884595588235291,
+          "at_risk": 159.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.015768901416859493,
+          "survival": 0.8828005807418506,
+          "at_risk": 157.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.015842040709817762,
+          "survival": 0.8771416026601722,
+          "at_risk": 156.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.015874904872402507,
+          "survival": 0.8714826245784936,
+          "at_risk": 155.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01606827973414804,
+          "survival": 0.8658236464968151,
+          "at_risk": 154.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01801727719978563,
+          "survival": 0.8601646684151366,
+          "at_risk": 153.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.018225012789299333,
+          "survival": 0.8545056903334581,
+          "at_risk": 152.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01837728286732221,
+          "survival": 0.8488467122517795,
+          "at_risk": 151.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.01867751907703452,
+          "survival": 0.843149754451432,
+          "at_risk": 149.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02040527622039673,
+          "survival": 0.8374527966510845,
+          "at_risk": 148.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02081588569527537,
+          "survival": 0.831755838850737,
+          "at_risk": 147.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02281645399159149,
+          "survival": 0.8259393644531794,
+          "at_risk": 143.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.024102494498292493,
+          "survival": 0.8201228900556218,
+          "at_risk": 142.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.024341215978679553,
+          "survival": 0.8143064156580642,
+          "at_risk": 141.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.024704286161872868,
+          "survival": 0.8084899412605066,
+          "at_risk": 140.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.024912408188339286,
+          "survival": 0.8026734668629489,
+          "at_risk": 139.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.025398650398071654,
+          "survival": 0.7968569924653913,
+          "at_risk": 138.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02547600173261777,
+          "survival": 0.7910405180678337,
+          "at_risk": 137.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02616203493845526,
+          "survival": 0.7852240436702761,
+          "at_risk": 136.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.026436909505814232,
+          "survival": 0.7794075692727185,
+          "at_risk": 135.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02655826985209986,
+          "survival": 0.7735910948751609,
+          "at_risk": 134.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02778522456174981,
+          "survival": 0.7677746204776033,
+          "at_risk": 133.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.028043948591356227,
+          "survival": 0.7619581460800456,
+          "at_risk": 132.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02853812047646953,
+          "survival": 0.756141671682488,
+          "at_risk": 131.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0294612296736656,
+          "survival": 0.7503251972849304,
+          "at_risk": 130.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.02955650639315921,
+          "survival": 0.7445087228873728,
+          "at_risk": 129.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.03040278756141912,
+          "survival": 0.7386464494788109,
+          "at_risk": 127.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.03136035710382562,
+          "survival": 0.7327372778829804,
+          "at_risk": 125.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.031818293249332885,
+          "survival": 0.7268281062871499,
+          "at_risk": 124.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.03219375963401927,
+          "survival": 0.7209189346913194,
+          "at_risk": 123.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.03270430569327548,
+          "survival": 0.7150097630954889,
+          "at_risk": 122.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.03478984994563106,
+          "survival": 0.7091005914996584,
+          "at_risk": 121.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.03592658747460287,
+          "survival": 0.7031914199038279,
+          "at_risk": 120.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.03909785166477309,
+          "survival": 0.6971812368277269,
+          "at_risk": 117.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.041055675041117234,
+          "survival": 0.6910656119432732,
+          "at_risk": 114.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.041298197714891294,
+          "survival": 0.68483979561946,
+          "at_risk": 111.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04153660684680083,
+          "survival": 0.6786139792956467,
+          "at_risk": 110.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04221969326349084,
+          "survival": 0.6723881629718335,
+          "at_risk": 109.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.042504094171270324,
+          "survival": 0.6661623466480202,
+          "at_risk": 108.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04257176029497245,
+          "survival": 0.659936530324207,
+          "at_risk": 107.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04359664577297073,
+          "survival": 0.6537107140003937,
+          "at_risk": 106.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04408690283338135,
+          "survival": 0.6474848976765805,
+          "at_risk": 105.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04570083565107819,
+          "survival": 0.6411986365340894,
+          "at_risk": 103.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.045844305917462636,
+          "survival": 0.6349123753915983,
+          "at_risk": 102.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04602982678463141,
+          "survival": 0.6286261142491072,
+          "at_risk": 101.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04619491596263492,
+          "survival": 0.6223398531066161,
+          "at_risk": 100.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04708742774667779,
+          "survival": 0.616053591964125,
+          "at_risk": 99.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.04773610095737091,
+          "survival": 0.6096363670478321,
+          "at_risk": 96.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.048386862308802625,
+          "survival": 0.6031508737813658,
+          "at_risk": 94.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05044807501661763,
+          "survival": 0.5965948860228727,
+          "at_risk": 92.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05347912826971479,
+          "survival": 0.5898153986817037,
+          "at_risk": 88.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05400105573198288,
+          "survival": 0.5830359113405348,
+          "at_risk": 87.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05444941498601963,
+          "survival": 0.5761766653247639,
+          "at_risk": 85.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05462406116697738,
+          "survival": 0.5693174193089929,
+          "at_risk": 84.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.054656837147177895,
+          "survival": 0.5624581732932219,
+          "at_risk": 83.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05485385190458947,
+          "survival": 0.5555989272774509,
+          "at_risk": 82.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05527832132865329,
+          "survival": 0.5487396812616798,
+          "at_risk": 81.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05528702833297672,
+          "survival": 0.5418804352459089,
+          "at_risk": 80.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.05544133856910727,
+          "survival": 0.535021189230138,
+          "at_risk": 79.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.055783847378612195,
+          "survival": 0.528161943214367,
+          "at_risk": 78.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0563438420180592,
+          "survival": 0.5212124439615464,
+          "at_risk": 76.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06024214680926837,
+          "survival": 0.5141690325566607,
+          "at_risk": 74.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06030409468690001,
+          "survival": 0.5071256211517748,
+          "at_risk": 73.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06036899874306223,
+          "survival": 0.5000822097468891,
+          "at_risk": 72.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06227162127979596,
+          "survival": 0.4929381781790764,
+          "at_risk": 70.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06284243518370147,
+          "survival": 0.4856890873235018,
+          "at_risk": 68.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0641310986000781,
+          "survival": 0.4784399964679271,
+          "at_risk": 67.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0652625024902469,
+          "survival": 0.4711909056123525,
+          "at_risk": 66.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06556558315120031,
+          "survival": 0.4638285477121595,
+          "at_risk": 64.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06634046459518333,
+          "survival": 0.4564661898119665,
+          "at_risk": 63.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06638853795277355,
+          "survival": 0.4491038319117735,
+          "at_risk": 62.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06785125940876191,
+          "survival": 0.4417414740115805,
+          "at_risk": 61.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06802031506258222,
+          "survival": 0.43437911611138746,
+          "at_risk": 60.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06830509490379089,
+          "survival": 0.4270167582111945,
+          "at_risk": 59.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.06997931372696076,
+          "survival": 0.41952523613731385,
+          "at_risk": 57.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07063446080596003,
+          "survival": 0.4120337140634332,
+          "at_risk": 56.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07070295577484809,
+          "survival": 0.4045421919895526,
+          "at_risk": 55.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.070817586641171,
+          "survival": 0.397050669915672,
+          "at_risk": 54.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07181117435979367,
+          "survival": 0.3895591478417914,
+          "at_risk": 53.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0718193623033957,
+          "survival": 0.3820676257679108,
+          "at_risk": 52.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07185397447038311,
+          "survival": 0.3745761036940302,
+          "at_risk": 51.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07208036579921484,
+          "survival": 0.3670845816201496,
+          "at_risk": 50.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07289869604249999,
+          "survival": 0.359593059546269,
+          "at_risk": 49.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07542550449117885,
+          "survival": 0.3519421433857101,
+          "at_risk": 47.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07552128440992123,
+          "survival": 0.3442912272251512,
+          "at_risk": 46.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07753859154671272,
+          "survival": 0.33628445449898486,
+          "at_risk": 43.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07859284580597753,
+          "survival": 0.32808239463315597,
+          "at_risk": 41.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07897227894744807,
+          "survival": 0.3198803347673271,
+          "at_risk": 40.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07947944235963289,
+          "survival": 0.3116782749014982,
+          "at_risk": 39.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.07992496981028163,
+          "survival": 0.3034762150356693,
+          "at_risk": 38.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08015140279659416,
+          "survival": 0.29504632017356736,
+          "at_risk": 36.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08167975383110115,
+          "survival": 0.2866164253114654,
+          "at_risk": 35.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08171431310003374,
+          "survival": 0.2781865304493635,
+          "at_risk": 34.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08276576739670338,
+          "survival": 0.26975663558726154,
+          "at_risk": 33.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08279798582795433,
+          "survival": 0.2613267407251596,
+          "at_risk": 32.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08350408164019552,
+          "survival": 0.25289684586305766,
+          "at_risk": 31.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0835841054264087,
+          "survival": 0.24446695100095575,
+          "at_risk": 30.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08380332762852216,
+          "survival": 0.23603705613885384,
+          "at_risk": 29.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08397005934798873,
+          "survival": 0.22760716127675193,
+          "at_risk": 28.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08424667714774653,
+          "survival": 0.21885303968918454,
+          "at_risk": 26.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0848575460578801,
+          "survival": 0.21009891810161715,
+          "at_risk": 25.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08629162945628577,
+          "survival": 0.20134479651404977,
+          "at_risk": 24.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08747958832996316,
+          "survival": 0.19259067492648238,
+          "at_risk": 23.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08866657971381164,
+          "survival": 0.18383655333891502,
+          "at_risk": 22.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.08951238470192441,
+          "survival": 0.17464472567196926,
+          "at_risk": 20.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.090001950877446,
+          "survival": 0.16545289800502352,
+          "at_risk": 19.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09028512879962103,
+          "survival": 0.15626107033807776,
+          "at_risk": 18.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0910044678107228,
+          "survival": 0.147069242671132,
+          "at_risk": 17.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09119178091632696,
+          "survival": 0.13787741500418624,
+          "at_risk": 16.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09132793153087326,
+          "survival": 0.1286855873372405,
+          "at_risk": 15.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09151512554834795,
+          "survival": 0.11949375967029476,
+          "at_risk": 14.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09160980778669947,
+          "survival": 0.110301932003349,
+          "at_risk": 13.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0926297463972352,
+          "survival": 0.10111010433640326,
+          "at_risk": 12.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09324812014112688,
+          "survival": 0.09191827666945751,
+          "at_risk": 11.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09447484453279809,
+          "survival": 0.08272644900251176,
+          "at_risk": 10.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09582596593869902,
+          "survival": 0.07238564287719779,
+          "at_risk": 8.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0972796597845677,
+          "survival": 0.06032136906433149,
+          "at_risk": 6.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09857738424874846,
+          "survival": 0.04021424604288767,
+          "at_risk": 3.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.0986258482518827,
+          "survival": 0.020107123021443834,
+          "at_risk": 2.0,
+          "events": 1.0
+        },
+        {
+          "time_seconds": 0.09950683940319272,
+          "survival": 0.0,
+          "at_risk": 1.0,
+          "events": 1.0
+        }
+      ],
+      "rmst_bootstrap_95_ci_seconds": [
+        0.05309882809148536,
+        0.06204376874721697
+      ],
+      "events_per_second_at_risk": 15.086045319394659
+    },
+    "validity-aware-event": {
+      "n": 180,
+      "events": 166,
+      "censor_rate": 0.07777777777777772,
+      "median_tts_seconds": 0.040000000000000036,
+      "rmst_seconds": 0.047142857142857146,
+      "curve": [
+        {
+          "time_seconds": 0.03999999999999998,
+          "survival": 0.5476190476190477,
+          "at_risk": 168.0,
+          "events": 76.0
+        },
+        {
+          "time_seconds": 0.04000000000000001,
+          "survival": 0.5297619047619048,
+          "at_risk": 92.0,
+          "events": 3.0
+        },
+        {
+          "time_seconds": 0.040000000000000036,
+          "survival": 0.1785714285714286,
+          "at_risk": 89.0,
+          "events": 59.0
+        },
+        {
+          "time_seconds": 0.07999999999999996,
+          "survival": 0.07653061224489797,
+          "at_risk": 28.0,
+          "events": 16.0
+        },
+        {
+          "time_seconds": 0.08000000000000002,
+          "survival": 0.0,
+          "at_risk": 12.0,
+          "events": 12.0
+        }
+      ],
+      "rmst_bootstrap_95_ci_seconds": [
+        0.04502994011976048,
+        0.049411764705882356
+      ],
+      "events_per_second_at_risk": 20.332145820045906
+    }
+  },
+  "validity_event_to_ttl_incidence_rate_ratio": 6.187047732671804,
+  "limitations": [
+    "scaled Docker horizon",
+    "descriptive incidence ratio, not a fitted Cox model",
+    "runner-emitted drift signals for five families",
+    "no external telemetry"
+  ]
+}

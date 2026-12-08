@@ -1,0 +1,16 @@
+panel,group,subkey,val,c1,c2,c3
+drift,backup,30,-0.003546828550162438,15,13,2
+drift,clock,30,0.028328252445513964,4,24,2
+drift,configuration,30,-0.021881153351614113,21,7,2
+drift,dependency,30,-0.00836249413024676,19,10,1
+drift,deployment,30,-0.012201914284726759,19,8,3
+drift,identity,30,-0.01731591951062149,20,6,4
+seed_censor,fixed-ttl,20261033,0.6,60,,
+seed_censor,fixed-ttl,20261034,0.6166666666666667,60,,
+seed_censor,fixed-ttl,20261035,0.5666666666666667,60,,
+seed_censor,periodic-poll,20261033,0.23333333333333334,60,,
+seed_censor,periodic-poll,20261034,0.18333333333333332,60,,
+seed_censor,periodic-poll,20261035,0.26666666666666666,60,,
+seed_censor,validity-aware-event,20261033,0.11666666666666667,60,,
+seed_censor,validity-aware-event,20261034,0.03333333333333333,60,,
+seed_censor,validity-aware-event,20261035,0.08333333333333333,60,,

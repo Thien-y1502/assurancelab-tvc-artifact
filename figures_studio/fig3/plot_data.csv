@@ -1,0 +1,20 @@
+panel,id,key,m1,m2,m3,m4,m5
+fixture,S0,Affirmative,Affirmative,Affirmative,Affirmative,Affirmative,Affirmative
+fixture,S1,Control Failure,Control Failure,Control Failure,Control Failure,Incomplete,Control Failure
+fixture,S2,Control Failure,Affirmative,Affirmative,Affirmative,Affirmative,Control Failure
+fixture,S3,Control Failure,Affirmative,Affirmative,Affirmative,Affirmative,Control Failure
+fixture,S4,Control Failure,Affirmative,Affirmative,Affirmative,Affirmative,Control Failure
+fixture,S5,Expired,Affirmative,Affirmative,Affirmative,Affirmative,Expired
+fixture,S6,Incomplete,Control Failure,Incomplete,Control Failure,Incomplete,Incomplete
+fixture,S7,Conflicting,Affirmative,Affirmative,Affirmative,Affirmative,Conflicting
+adversarial,stale-all,80,80,0,5,,
+adversarial,conflict-latest-true,80,80,0,10,,
+adversarial,missing-rto,80,80,75,0,,
+adversarial,missing-capacity,80,80,75,0,,
+adversarial,stale-rpo,80,80,0,5,,
+docker,Single service,assurance_lab,7,7,,,
+docker,Single service,naive_business,7,7,,,
+docker,Single service,order_only,4,7,,,
+docker,Multi-service,assurance_lab,6,6,,,
+docker,Multi-service,naive_business,6,6,,,
+docker,Multi-service,order_only,3,6,,,

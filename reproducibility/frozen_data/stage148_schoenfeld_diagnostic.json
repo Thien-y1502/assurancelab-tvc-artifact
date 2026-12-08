@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "check": "Schoenfeld residual count equals observed event count",
+      "detail": {
+        "events": 378,
+        "residuals": 378
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "Schoenfeld residual matrix is finite",
+      "status": "PASS"
+    },
+    {
+      "check": "residual-log-time correlations are finite",
+      "detail": [
+        -0.16199498504146667,
+        0.34751181379350976
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "diagnostic replay is deterministic",
+      "status": "PASS"
+    },
+    {
+      "check": "diagnostic does not assert proportional-hazards validity",
+      "status": "PASS"
+    }
+  ],
+  "claim_state": "P3_SCHOENFELD_DIAGNOSTIC_LOCAL_PASS",
+  "cox_iterations": 6,
+  "cox_solver_residual": 6.645616768747157e-12,
+  "interpretation": "Schoenfeld residuals and residual-log-time correlations were computed deterministically for the mathematical Cox baseline. Correlations are diagnostics only; no proportional-hazards validity or superiority claim is made.",
+  "not_tested": [
+    "formal Grambsch-Therneau p-values",
+    "lifelines/scikit-survival package reproduction",
+    "external telemetry",
+    "P3 novelty or Q1 readiness"
+  ],
+  "residual_log_time_correlations": {
+    "periodic_poll_vs_fixed_ttl": -0.16199498504146667,
+    "validity_event_vs_fixed_ttl": 0.34751181379350976
+  },
+  "schoenfeld_event_count": 378,
+  "stage": 148,
+  "status": "CONDITIONAL_PASS"
+}

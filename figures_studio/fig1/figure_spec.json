@@ -1,0 +1,9 @@
+{
+  "figure_id": "fig1",
+  "source_csv": "D:\\AI_WORK\\Fix_paper\\Q1_UPGRADE_202612\\04_J36_Temporal_Validity\\reproducibility\\frozen_data\\plot_inputs\\fig1_plot_data.csv",
+  "source_sha256": "0e3b03f8d1767210d09f9a437198c7572528768a86e9e133d9a649979e0838fb",
+  "palette": "Okabe-Ito",
+  "svg_fonttype": "none",
+  "pdf_fonttype": 42,
+  "dpi": 600
+}

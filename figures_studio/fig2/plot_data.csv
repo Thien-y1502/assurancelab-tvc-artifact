@@ -1,0 +1,13 @@
+panel,step,name,state,t_start,t_end,note
+timeline,1,Valid Support,Affirmative,0.0,0.14,Current evidence within validity window V(e)
+timeline,2,Drift Injected,Latent Invalidity,0.14,0.14,"Injected change T_d (e.g., outage or expiry)"
+timeline,3,Event Delay,Event-Aware,0.14,0.18,L_event = 0.040 s (runner/probe signal)
+timeline,4,Periodic Window,Periodic Poll,0.14,0.24,L_poll = h*ceil(T_d/h) - T_d (grid h=0.10 s)
+timeline,5,TTL Window,Fixed TTL,0.14,0.44,Waits until expiry t_x(e) or censored at H=0.70 s
+timeline,6,Re-Verification,Affirmative,0.44,0.56,Fresh admitted evidence restores Affirmative
+trace179,1,t0_all_valid,Affirmative,,,"control:health:matched; dependency:payments:matched; objective:capacity:observed=0.9,target=>=0.8"
+trace179,2,t1_control_expired,Expired,,,control:health:expired; dependency:payments:expired; objective:capacity:expired
+trace179,3,t2_dependency_missing,Incomplete,,,"control:health:matched; dependency:payments:missing; objective:capacity:observed=0.9,target=>=0.8"
+trace179,4,t3_control_conflict,Conflicting,,,"control:health:conflicting_values; dependency:payments:matched; objective:capacity:observed=0.9,target=>=0.8"
+trace179,5,t4_business_outcome_failed,Control Failure,,,"control:health:matched; dependency:payments:matched; objective:capacity:observed=0.9,target=>=0.8"
+trace179,6,t5_no_evidence,Untested,,,control:health:missing; dependency:payments:missing; objective:capacity:missing

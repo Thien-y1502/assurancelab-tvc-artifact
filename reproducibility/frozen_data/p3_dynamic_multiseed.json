@@ -1,0 +1,81 @@
+{
+  "status": "EXECUTED_DOCKER_P3_MULTI_SEED",
+  "files": [
+    "p3_dynamic_docker_seed1.json",
+    "p3_dynamic_docker_seed2.json",
+    "p3_dynamic_docker_seed3.json"
+  ],
+  "n": 570,
+  "summary": {
+    "fixed-ttl": {
+      "n": 180,
+      "mean_detection_latency_seconds": 0.09908778450052766,
+      "mean_stale_exposure_seconds": 0.12341007204456438,
+      "censor_rate": 0.5944444444444444,
+      "by_seed": {
+        "20261033": {
+          "n": 60,
+          "censor_rate": 0.6
+        },
+        "20261034": {
+          "n": 60,
+          "censor_rate": 0.6166666666666667
+        },
+        "20261035": {
+          "n": 60,
+          "censor_rate": 0.5666666666666667
+        }
+      }
+    },
+    "periodic-poll": {
+      "n": 180,
+      "mean_detection_latency_seconds": 0.050565720653967444,
+      "mean_stale_exposure_seconds": 0.051187849822342195,
+      "censor_rate": 0.22777777777777777,
+      "by_seed": {
+        "20261033": {
+          "n": 60,
+          "censor_rate": 0.23333333333333334
+        },
+        "20261034": {
+          "n": 60,
+          "censor_rate": 0.18333333333333332
+        },
+        "20261035": {
+          "n": 60,
+          "censor_rate": 0.26666666666666666
+        }
+      }
+    },
+    "validity-aware-event": {
+      "n": 180,
+      "mean_detection_latency_seconds": 0.04674698795180723,
+      "mean_stale_exposure_seconds": 0.04535784025869927,
+      "censor_rate": 0.07777777777777778,
+      "by_seed": {
+        "20261033": {
+          "n": 60,
+          "censor_rate": 0.11666666666666667
+        },
+        "20261034": {
+          "n": 60,
+          "censor_rate": 0.03333333333333333
+        },
+        "20261035": {
+          "n": 60,
+          "censor_rate": 0.08333333333333333
+        }
+      }
+    }
+  },
+  "negative_control": {
+    "n": 30,
+    "false_stale_events": 0
+  },
+  "limitations": [
+    "local Docker service probe",
+    "scaled seconds horizon",
+    "runner-emitted signals for five non-dependency drifts",
+    "no enterprise signed telemetry or trusted clock"
+  ]
+}

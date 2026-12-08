@@ -1,0 +1,33 @@
+{
+  "status": "EXECUTED_SYNTHETIC_P3_SMOKE",
+  "n_drift_replicates": 180,
+  "summary": {
+    "fixed-ttl": {
+      "n": 180.0,
+      "mean_stale_exposure_minutes": 26.13888888888889,
+      "mean_detection_latency_minutes": 26.13888888888889,
+      "censor_rate": 0
+    },
+    "periodic-15m": {
+      "n": 180.0,
+      "mean_stale_exposure_minutes": 7.222222222222222,
+      "mean_detection_latency_minutes": 7.222222222222222,
+      "censor_rate": 0
+    },
+    "validity-aware-event": {
+      "n": 180.0,
+      "mean_stale_exposure_minutes": 1.1666666666666667,
+      "mean_detection_latency_minutes": 1.1666666666666667,
+      "censor_rate": 0
+    }
+  },
+  "negative_control": {
+    "n": 30,
+    "false_stale_events": 0
+  },
+  "limitations": [
+    "synthetic injection clock",
+    "no Docker longitudinal run",
+    "no enterprise telemetry"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T17:47:07.503515+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "f1011794c0b9eb0502751501fcc3443f11bcfef2a92a393cfe8146efbbced4bd"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "012c9e548848e69f478f4098811e24ce478f09508c11cd381ec729a03c21d648"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "90b6c2e22fc2548f221040c58feb230c22afd0fec7effbb8ee93134a53c7ea97"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "79205fe98b36a435c80f36942459c0f03f72de5ca7d5315824d807c5b249f342"
+    }
+  ],
+  "notes": "V2 IEEE STIX redraw of Kaplan-Meier survival and 0.7-s RMST intervals."
+}

@@ -1,0 +1,7 @@
+setting,method,correct,n
+Single service,assurance_lab,7,7
+Single service,naive_business,7,7
+Single service,order_only,4,7
+Multi-service,assurance_lab,6,6
+Multi-service,naive_business,6,6
+Multi-service,order_only,3,6

@@ -1,0 +1,6 @@
+mode,n,typed_matches,baseline_matches,baseline_false_pass
+stale-all,80,80,0,5
+conflict-latest-true,80,80,0,10
+missing-rto,80,80,75,0
+missing-capacity,80,80,75,0
+stale-rpo,80,80,0,5

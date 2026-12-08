@@ -1,0 +1,9 @@
+layer,node_id,label,detail
+upper_scientific,contract_graph,Contract & Obligation Graph,"Service Cs, mandatory Rs, acyclic Dep_C(r)"
+upper_scientific,admission_pred,Admission Predicate alpha_C,"Subject s(e)=s, source p(e), integrity h(e), t in V(e)"
+upper_scientific,six_state_lattice,Six-State Severity Lattice,Affirmative < Incomplete < Control Failure < Expired < Conflicting; Empty -> Untested
+upper_scientific,exposure_estimands,Temporal Exposure Estimands,"Matched X_exp, KM S_pi(u), tau-RMST mu_pi(tau)"
+lower_engineering,telemetry_collector,Telemetry Collector E,"Records (s, a, v, t_o, t_x, p, h) across services"
+lower_engineering,configured_guards,Subject Filter & Guards,"Configured provenance, integrity, and freshness checks"
+lower_engineering,reason_aggregator,Reason-Preserving Evaluator,"Algorithm 1: collects (max Z, R) & strict business gate"
+lower_engineering,obs_scheduler,Observation Scheduler pi,"Fixed TTL, Periodic Polling h, Event-Aware Probe"

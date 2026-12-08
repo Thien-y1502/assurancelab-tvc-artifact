@@ -1,0 +1,68 @@
+{
+  "status": "EXECUTED_DOCKER_MULTI_TOPOLOGY",
+  "n": 6,
+  "metrics": {
+    "assurance_lab": {
+      "n": 6.0,
+      "accuracy": 1.0,
+      "false_assurance_rate": 0.0,
+      "false_rejection_rate": 0.0
+    },
+    "naive_business": {
+      "n": 6.0,
+      "accuracy": 1.0,
+      "false_assurance_rate": 0.0,
+      "false_rejection_rate": 0.0
+    },
+    "order_only": {
+      "n": 6.0,
+      "accuracy": 0.5,
+      "false_assurance_rate": 0.5,
+      "false_rejection_rate": 0.0
+    }
+  },
+  "rows": [
+    {
+      "scenario": "dependency_latency",
+      "ground_truth": "FAIL",
+      "assurance_lab": "FAIL",
+      "naive_business": "FAIL",
+      "order_only": "PASS"
+    },
+    {
+      "scenario": "inventory_latency",
+      "ground_truth": "FAIL",
+      "assurance_lab": "FAIL",
+      "naive_business": "FAIL",
+      "order_only": "PASS"
+    },
+    {
+      "scenario": "inventory_outage",
+      "ground_truth": "FAIL",
+      "assurance_lab": "FAIL",
+      "naive_business": "FAIL",
+      "order_only": "FAIL"
+    },
+    {
+      "scenario": "nominal",
+      "ground_truth": "PASS",
+      "assurance_lab": "PASS",
+      "naive_business": "PASS",
+      "order_only": "PASS"
+    },
+    {
+      "scenario": "payment_outage",
+      "ground_truth": "FAIL",
+      "assurance_lab": "FAIL",
+      "naive_business": "FAIL",
+      "order_only": "FAIL"
+    },
+    {
+      "scenario": "payment_tamper",
+      "ground_truth": "FAIL",
+      "assurance_lab": "FAIL",
+      "naive_business": "FAIL",
+      "order_only": "PASS"
+    }
+  ]
+}

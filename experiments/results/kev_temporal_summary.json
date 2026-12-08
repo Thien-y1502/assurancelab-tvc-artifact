@@ -1,0 +1,186 @@
+{
+  "frozen_microservice_reference": [
+    {
+      "RMST_s": "0.3508415345786753",
+      "censor_rate": "0.5944444444444444",
+      "event_count": "73",
+      "hi": "0.4035085973415442",
+      "lo": "0.2924874048669299",
+      "policy": "fixed-ttl",
+      "total": "180"
+    },
+    {
+      "RMST_s": "0.05718554582880307",
+      "censor_rate": "0.22777777777777775",
+      "event_count": "139",
+      "hi": "0.06204376874721697",
+      "lo": "0.05309882809148536",
+      "policy": "periodic-poll",
+      "total": "180"
+    },
+    {
+      "RMST_s": "0.047142857142857146",
+      "censor_rate": "0.07777777777777772",
+      "event_count": "166",
+      "hi": "0.049411764705882356",
+      "lo": "0.04502994011976048",
+      "policy": "validity-aware-event",
+      "total": "180"
+    }
+  ],
+  "kev_source": {
+    "catalog_version": "2026.12.07",
+    "cve_count": 1815,
+    "date_released": "2026-12-07T17:52:49.0146Z",
+    "raw_sha256": "970b63d8886466efc69e57b497c23314d402081e283da0e24abbe45e49840e64",
+    "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+  },
+  "paired_event_minus_poll": {
+    "by_ransomware": {
+      "Known": {
+        "event_earlier": 358,
+        "event_mean_exp_days": 1.08011,
+        "event_overdue_pct": 0.28,
+        "mean_paired_diff_days": -3.98619,
+        "n": 362,
+        "poll_earlier": 0,
+        "poll_mean_exp_days": 5.0663,
+        "poll_overdue_pct": 4.42,
+        "tie": 4,
+        "ttl_mean_exp_days": 14.79834,
+        "ttl_overdue_pct": 34.25
+      },
+      "Unknown": {
+        "event_earlier": 1447,
+        "event_mean_exp_days": 1.13902,
+        "event_overdue_pct": 0.0,
+        "mean_paired_diff_days": -3.69098,
+        "n": 1453,
+        "poll_earlier": 3,
+        "poll_mean_exp_days": 4.83001,
+        "poll_overdue_pct": 10.19,
+        "tie": 3,
+        "ttl_mean_exp_days": 13.85134,
+        "ttl_overdue_pct": 42.88
+      }
+    },
+    "by_window_stratum": {
+      "extended_gt_21d": {
+        "event_earlier": 264,
+        "event_mean_exp_days": 1.0303,
+        "event_overdue_pct": 0.0,
+        "mean_paired_diff_days": -3.98864,
+        "n": 264,
+        "poll_earlier": 0,
+        "poll_mean_exp_days": 5.01894,
+        "poll_overdue_pct": 0.0,
+        "tie": 0,
+        "ttl_mean_exp_days": 25.125,
+        "ttl_overdue_pct": 0.0
+      },
+      "short_8_to_14d": {
+        "event_earlier": 300,
+        "event_mean_exp_days": 1.14,
+        "event_overdue_pct": 0.0,
+        "mean_paired_diff_days": -3.82333,
+        "n": 300,
+        "poll_earlier": 0,
+        "poll_mean_exp_days": 4.96333,
+        "poll_overdue_pct": 0.0,
+        "tie": 0,
+        "ttl_mean_exp_days": 12.79667,
+        "ttl_overdue_pct": 75.0
+      },
+      "standard_15_to_21d": {
+        "event_earlier": 1025,
+        "event_mean_exp_days": 1.04488,
+        "event_overdue_pct": 0.0,
+        "mean_paired_diff_days": -4.16683,
+        "n": 1025,
+        "poll_earlier": 0,
+        "poll_mean_exp_days": 5.21171,
+        "poll_overdue_pct": 0.0,
+        "tie": 0,
+        "ttl_mean_exp_days": 13.92098,
+        "ttl_overdue_pct": 30.34
+      },
+      "urgent_le_7d": {
+        "event_earlier": 216,
+        "event_mean_exp_days": 1.59735,
+        "event_overdue_pct": 0.44,
+        "mean_paired_diff_days": -1.4823,
+        "n": 226,
+        "poll_earlier": 3,
+        "poll_mean_exp_days": 3.07965,
+        "poll_overdue_pct": 72.57,
+        "tie": 7,
+        "ttl_mean_exp_days": 3.28319,
+        "ttl_overdue_pct": 93.36
+      }
+    },
+    "event_earlier_count": 1805,
+    "mean_paired_diff_days": -3.74986,
+    "n_pairs": 1815,
+    "poll_earlier_count": 3,
+    "tie_count": 7
+  },
+  "policy_summary": {
+    "event-aware": {
+      "mean_exposure_30d_days": 1.12782,
+      "mean_exposure_due_days": 1.12727,
+      "mean_uncensored_latency_days": 1.12734,
+      "median_exposure_due_days": 1.0,
+      "n_cves": 1815,
+      "overdue_censor_rate": 0.000551,
+      "overdue_censored_count": 1,
+      "rmst_21d_boot95": [
+        1.114601,
+        1.144904
+      ],
+      "rmst_21d_days": 1.127824,
+      "rmst_30d_boot95": [
+        1.112948,
+        1.143802
+      ],
+      "rmst_30d_days": 1.127824
+    },
+    "fixed-ttl-30d": {
+      "mean_exposure_30d_days": 17.8854,
+      "mean_exposure_due_days": 14.04022,
+      "mean_uncensored_latency_days": 14.15918,
+      "median_exposure_due_days": 14.0,
+      "n_cves": 1815,
+      "overdue_censor_rate": 0.41157,
+      "overdue_censored_count": 747,
+      "rmst_21d_boot95": [
+        15.141598,
+        15.690909
+      ],
+      "rmst_21d_days": 15.401653,
+      "rmst_30d_boot95": [
+        17.425895,
+        18.341598
+      ],
+      "rmst_30d_days": 17.885399
+    },
+    "periodic-poll-7d": {
+      "mean_exposure_30d_days": 5.11129,
+      "mean_exposure_due_days": 4.87713,
+      "mean_uncensored_latency_days": 5.06784,
+      "median_exposure_due_days": 5.0,
+      "n_cves": 1815,
+      "overdue_censor_rate": 0.090358,
+      "overdue_censored_count": 164,
+      "rmst_21d_boot95": [
+        5.047383,
+        5.171901
+      ],
+      "rmst_21d_days": 5.111295,
+      "rmst_30d_boot95": [
+        5.046832,
+        5.168595
+      ],
+      "rmst_30d_days": 5.111295
+    }
+  }
+}

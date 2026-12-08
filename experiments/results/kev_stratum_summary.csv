@@ -1,0 +1,7 @@
+group_type,group_name,n,event_mean_exp_days,poll_mean_exp_days,ttl_mean_exp_days,event_overdue_pct,poll_overdue_pct,ttl_overdue_pct,mean_paired_diff_days,event_earlier,poll_earlier,tie
+window_stratum,urgent_le_7d,226,1.59735,3.07965,3.28319,0.44,72.57,93.36,-1.4823,216,3,7
+window_stratum,short_8_to_14d,300,1.14,4.96333,12.79667,0.0,0.0,75.0,-3.82333,300,0,0
+window_stratum,standard_15_to_21d,1025,1.04488,5.21171,13.92098,0.0,0.0,30.34,-4.16683,1025,0,0
+window_stratum,extended_gt_21d,264,1.0303,5.01894,25.125,0.0,0.0,0.0,-3.98864,264,0,0
+ransomware,Known,362,1.08011,5.0663,14.79834,0.28,4.42,34.25,-3.98619,358,0,4
+ransomware,Unknown,1453,1.13902,4.83001,13.85134,0.0,10.19,42.88,-3.69098,1447,3,3

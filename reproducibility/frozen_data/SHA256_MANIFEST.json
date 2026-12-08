@@ -1,0 +1,22 @@
+{
+  "p1_validity_smoke.json": "21c483f4b50d7bf384d545e20662763e998becfeeeb5ac87e5992a46eaa23974",
+  "p1_adversarial_matrix.json": "a5591d50629d0b48b7772bbd59b28518162c2b0acdd15fc1fb3e2153e5e6f9cb",
+  "cyber_range_p1.json": "408c026edc5f1ff961e4ae888e09c385b67cfb013d14e1f8e28b23a5eae963fe",
+  "multi_topology_p1.json": "3130afccf7237efe327c1a91e3df49895394f92252411a018216eeab4364669a",
+  "stage175_strict_composition.json": "6c77067908f5aa7378fab6a5ba44b8ee8830b256872bbfaebc28df9a2ac7bedb",
+  "p3_dynamic_assurance.json": "d6879965a7294be1b5d7c75de21ade405092218af19768b779c2e4b612c3ddb1",
+  "p3_dynamic_docker.json": "e2731980132db4304a74383693c80a3beaa56a53401a635f931d1a8dfd88f017",
+  "p3_dynamic_multiseed.json": "4c06cdf6d1cdd19fbab26d1b3ad84bd542e1f778b3de9bd9e5e12b8fafaacd9a",
+  "p3_survival.json": "67e6bddd37e697b34675ddb78e38c65dc9941b41755a70f0ac63b45a67b43df4",
+  "stage147_cox_uncertainty.json": "f3a9511f49eda2b9b98717877436011a31a734dd124dfbbc66c6385bafec48cb",
+  "stage148_schoenfeld_diagnostic.json": "6bd41383a72e1231ac7c2b4c000891af8156ec6fe2bca405bba44dd85e0f0f7d",
+  "stage179_temporal_assurance_trace.json": "e43207c2a6fecb1d8bc64bcda44d8a7dd65b46b1edbfb896b8975e4a94fdd473",
+  "plot_inputs/p1_adversarial_agreement.csv": "0a1a3461f927029f256cf36be52a782441768bace5e6cc0a778d8e5edf2648bd",
+  "plot_inputs/p1_docker_comparison.csv": "6e6cfba06a632fb07d7030883b0d7458ebdf078b6a92c88abe3795184581bcf1",
+  "plot_inputs/p1_fixture_agreement.csv": "e0c611594b843a3070056e8939a522be104b1cea303c3c72fff3e241f0f56c8a",
+  "plot_inputs/p3_drift_breakdown.csv": "13b462c9189099fd8f5005cef76170a5b5bd14a4ae0933e850529f292ea61e31",
+  "plot_inputs/p3_paired_stale_exposure.csv": "ad16d47646a5246cf26c8fdaa72da2c7bb4029f4a26591aef8060f0254c408a5",
+  "plot_inputs/p3_rmst_intervals.csv": "f1fd33e5f85a551dc00457e3dbafbeb6d6d9ac057f8ef6bce127565d7dd9c425",
+  "plot_inputs/p3_seed_censor_rates.csv": "f2a80a6c53c2059517a2ed3e97b2fbeafb38f72ecfd9f09e87defb0ce0e9fdd0",
+  "plot_inputs/p3_survival_curve_data.csv": "780298c702af4d7b2ea979ae2fe17a616e8516784aa6f155058ef3c15830e5c8"
+}

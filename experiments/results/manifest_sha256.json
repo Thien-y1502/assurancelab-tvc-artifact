@@ -1,0 +1,10 @@
+{
+  "files": {
+    "kev_stratum_summary.csv": "936c663c2ec4c28a4c116ba25e92661d6800844d249cd96564f13b6a3b4605f1",
+    "kev_temporal_drift_traces.csv": "7ecd6482e8ca906860536d6b0c73bd93f8295566195bd7ec5cbfdbb973ee3032",
+    "kev_temporal_summary.json": "14a632ade9beddeadb2b52dd451b253e96f4e46cf63c8503c208661801304286"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "total_runtime_seconds": 5.538
+}

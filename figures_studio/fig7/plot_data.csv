@@ -1,0 +1,8 @@
+panel,group,n,mean_exp_due,censor_pct,rmst_21d,rmst_21d_lo,rmst_21d_hi,rmst_30d,event_earlier,poll_earlier,tie,mean_diff_days
+cohort_rmst,event-aware,1815,1.12727,0.06,1.127824,1.114601,1.144904,1.127824,,,,
+cohort_rmst,fixed-ttl-30d,1815,14.04022,41.16,15.401653,15.141598,15.690909,17.885399,,,,
+cohort_rmst,periodic-poll-7d,1815,4.87713,9.04,5.111295,5.047383,5.171901,5.111295,,,,
+stratum,urgent_le_7d,226,1.59735,72.57,93.36,0.44,3.07965,3.28319,216,3,7,-1.4823
+stratum,short_8_to_14d,300,1.14,0.0,75.0,0.0,4.96333,12.79667,300,0,0,-3.82333
+stratum,standard_15_to_21d,1025,1.04488,0.0,30.34,0.0,5.21171,13.92098,1025,0,0,-4.16683
+stratum,extended_gt_21d,264,1.0303,0.0,0.0,0.0,5.01894,25.125,264,0,0,-3.98864

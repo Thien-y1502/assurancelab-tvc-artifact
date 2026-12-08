@@ -1,0 +1,109 @@
+{
+  "status": "SMOKE_ONLY",
+  "rows": [
+    {
+      "scenario_id": "S0",
+      "oracle": "PASS",
+      "manual-checklist": "PASS",
+      "static-crosswalk": "PASS",
+      "risk-score": "PASS",
+      "rule-match": "PASS",
+      "typed_contract": "PASS"
+    },
+    {
+      "scenario_id": "S1",
+      "oracle": "FAIL",
+      "manual-checklist": "FAIL",
+      "static-crosswalk": "FAIL",
+      "risk-score": "FAIL",
+      "rule-match": "UNKNOWN",
+      "typed_contract": "FAIL"
+    },
+    {
+      "scenario_id": "S2",
+      "oracle": "FAIL",
+      "manual-checklist": "PASS",
+      "static-crosswalk": "PASS",
+      "risk-score": "PASS",
+      "rule-match": "PASS",
+      "typed_contract": "FAIL"
+    },
+    {
+      "scenario_id": "S3",
+      "oracle": "FAIL",
+      "manual-checklist": "PASS",
+      "static-crosswalk": "PASS",
+      "risk-score": "PASS",
+      "rule-match": "PASS",
+      "typed_contract": "FAIL"
+    },
+    {
+      "scenario_id": "S4",
+      "oracle": "FAIL",
+      "manual-checklist": "PASS",
+      "static-crosswalk": "PASS",
+      "risk-score": "PASS",
+      "rule-match": "PASS",
+      "typed_contract": "FAIL"
+    },
+    {
+      "scenario_id": "S5",
+      "oracle": "EXPIRED",
+      "manual-checklist": "PASS",
+      "static-crosswalk": "PASS",
+      "risk-score": "PASS",
+      "rule-match": "PASS",
+      "typed_contract": "EXPIRED"
+    },
+    {
+      "scenario_id": "S6",
+      "oracle": "UNKNOWN",
+      "manual-checklist": "FAIL",
+      "static-crosswalk": "UNKNOWN",
+      "risk-score": "FAIL",
+      "rule-match": "UNKNOWN",
+      "typed_contract": "UNKNOWN"
+    },
+    {
+      "scenario_id": "S7",
+      "oracle": "CONFLICT",
+      "manual-checklist": "PASS",
+      "static-crosswalk": "PASS",
+      "risk-score": "PASS",
+      "rule-match": "PASS",
+      "typed_contract": "CONFLICT"
+    }
+  ],
+  "metrics": {
+    "manual-checklist": {
+      "n": 8.0,
+      "accuracy": 0.25,
+      "false_assurance_rate": 0.625,
+      "false_rejection_rate": 0.0
+    },
+    "static-crosswalk": {
+      "n": 8.0,
+      "accuracy": 0.375,
+      "false_assurance_rate": 0.625,
+      "false_rejection_rate": 0.0
+    },
+    "risk-score": {
+      "n": 8.0,
+      "accuracy": 0.25,
+      "false_assurance_rate": 0.625,
+      "false_rejection_rate": 0.0
+    },
+    "rule-match": {
+      "n": 8.0,
+      "accuracy": 0.25,
+      "false_assurance_rate": 0.625,
+      "false_rejection_rate": 0.0
+    },
+    "typed_contract": {
+      "n": 8.0,
+      "accuracy": 1.0,
+      "false_assurance_rate": 0.0,
+      "false_rejection_rate": 0.0
+    }
+  }
+}

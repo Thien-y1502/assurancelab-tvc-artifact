@@ -1,0 +1,137 @@
+{
+  "checks": [
+    {
+      "check": "t0_all_valid follows the registered temporal state",
+      "detail": {
+        "actual": "PASS",
+        "expected": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "t1_control_expired follows the registered temporal state",
+      "detail": {
+        "actual": "EXPIRED",
+        "expected": "EXPIRED"
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "t2_dependency_missing follows the registered temporal state",
+      "detail": {
+        "actual": "UNKNOWN",
+        "expected": "UNKNOWN"
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "t3_control_conflict follows the registered temporal state",
+      "detail": {
+        "actual": "CONFLICT",
+        "expected": "CONFLICT"
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "t4_business_outcome_failed follows the registered temporal state",
+      "detail": {
+        "actual": "FAIL",
+        "expected": "FAIL"
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "t5_no_evidence follows the registered temporal state",
+      "detail": {
+        "actual": "NOT_TESTED",
+        "expected": "NOT_TESTED"
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "PASS occurs only at the all-valid trajectory point",
+      "status": "PASS"
+    },
+    {
+      "check": "every non-PASS transition retains an explanatory reason",
+      "status": "PASS"
+    },
+    {
+      "check": "temporal trace is finite and deterministic",
+      "status": "PASS"
+    }
+  ],
+  "claim_state": "TEMPORAL_ASSURANCE_TRACE_LOCAL_PASS",
+  "interpretation": "A finite sequential trace preserves fail-closed transitions for freshness, dependency loss, conflict and business-oracle failure; this is not a production survival theorem or enterprise validation.",
+  "not_tested": [
+    "external telemetry censoring mechanism",
+    "trusted clock",
+    "production drift distribution",
+    "enterprise validity",
+    "P1/P3 novelty"
+  ],
+  "stage": 179,
+  "status": "CONDITIONAL_PASS",
+  "trajectory": [
+    {
+      "expected": "PASS",
+      "reasons": [
+        "control:health:matched",
+        "dependency:payments:matched",
+        "objective:capacity:observed=0.9,target=>=0.8"
+      ],
+      "scenario": "t0_all_valid",
+      "state": "PASS"
+    },
+    {
+      "expected": "EXPIRED",
+      "reasons": [
+        "control:health:expired",
+        "dependency:payments:expired",
+        "objective:capacity:expired"
+      ],
+      "scenario": "t1_control_expired",
+      "state": "EXPIRED"
+    },
+    {
+      "expected": "UNKNOWN",
+      "reasons": [
+        "control:health:matched",
+        "dependency:payments:missing",
+        "objective:capacity:observed=0.9,target=>=0.8"
+      ],
+      "scenario": "t2_dependency_missing",
+      "state": "UNKNOWN"
+    },
+    {
+      "expected": "CONFLICT",
+      "reasons": [
+        "control:health:conflicting_values",
+        "dependency:payments:matched",
+        "objective:capacity:observed=0.9,target=>=0.8"
+      ],
+      "scenario": "t3_control_conflict",
+      "state": "CONFLICT"
+    },
+    {
+      "expected": "FAIL",
+      "reasons": [
+        "control:health:matched",
+        "dependency:payments:matched",
+        "objective:capacity:observed=0.9,target=>=0.8"
+      ],
+      "scenario": "t4_business_outcome_failed",
+      "state": "FAIL"
+    },
+    {
+      "expected": "NOT_TESTED",
+      "reasons": [
+        "control:health:missing",
+        "dependency:payments:missing",
+        "objective:capacity:missing"
+      ],
+      "scenario": "t5_no_evidence",
+      "state": "NOT_TESTED"
+    }
+  ]
+}

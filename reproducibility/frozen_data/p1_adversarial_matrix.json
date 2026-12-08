@@ -1,0 +1,3227 @@
+{
+  "status": "EXECUTED_SYNTHETIC_ADVERSARIAL",
+  "cases": 400,
+  "modes": [
+    "stale-all",
+    "conflict-latest-true",
+    "missing-rto",
+    "missing-capacity",
+    "stale-rpo"
+  ],
+  "summary": {
+    "baseline": {
+      "n": 400.0,
+      "accuracy": 0.375,
+      "false_assurance_rate": 0.05,
+      "false_rejection_rate": 0.0
+    },
+    "assurance_lab": {
+      "n": 400.0,
+      "accuracy": 1.0,
+      "false_assurance_rate": 0.0,
+      "false_rejection_rate": 0.0
+    }
+  },
+  "rows": [
+    {
+      "case_id": "F0000",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0000",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0000",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0000",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0000",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0001",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0001",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0001",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0001",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0001",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0002",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0002",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0002",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0002",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0002",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0003",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0003",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0003",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0003",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0003",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0004",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0004",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0004",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0004",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0004",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0005",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0005",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0005",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0005",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0005",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0006",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0006",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0006",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0006",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0006",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0007",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0007",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0007",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0007",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0007",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0008",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0008",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0008",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0008",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0008",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0009",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0009",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0009",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0009",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0009",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0010",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0010",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0010",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0010",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0010",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0011",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0011",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0011",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0011",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0011",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0012",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0012",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0012",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0012",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0012",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0013",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0013",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0013",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0013",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0013",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0014",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0014",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0014",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0014",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0014",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0015",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0015",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0015",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0015",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0015",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0016",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0016",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0016",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0016",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0016",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0017",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0017",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0017",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0017",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0017",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0018",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0018",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0018",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0018",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0018",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0019",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0019",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0019",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0019",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0019",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0020",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0020",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0020",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0020",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0020",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0021",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0021",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0021",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0021",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0021",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0022",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0022",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0022",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0022",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0022",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0023",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0023",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0023",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0023",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0023",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0024",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0024",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0024",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0024",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0024",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0025",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0025",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0025",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0025",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0025",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0026",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0026",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0026",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0026",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0026",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0027",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0027",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0027",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0027",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0027",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0028",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0028",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0028",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0028",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0028",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0029",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0029",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0029",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0029",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0029",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0030",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0030",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0030",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0030",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0030",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0031",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0031",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0031",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0031",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0031",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0032",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0032",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0032",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0032",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0032",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0033",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0033",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0033",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0033",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0033",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0034",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0034",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0034",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0034",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0034",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0035",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0035",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0035",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0035",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0035",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0036",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0036",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0036",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0036",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0036",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0037",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0037",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0037",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0037",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0037",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0038",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0038",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0038",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0038",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0038",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0039",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0039",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0039",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0039",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0039",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0040",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0040",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0040",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0040",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0040",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0041",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0041",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0041",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0041",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0041",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0042",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0042",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0042",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0042",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0042",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0043",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0043",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0043",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0043",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0043",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0044",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0044",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0044",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0044",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0044",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0045",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0045",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0045",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0045",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0045",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0046",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0046",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0046",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0046",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0046",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0047",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0047",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0047",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0047",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0047",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0048",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0048",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0048",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0048",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0048",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0049",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0049",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0049",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0049",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0049",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0050",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0050",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0050",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0050",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0050",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0051",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0051",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0051",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0051",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0051",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0052",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0052",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0052",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0052",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0052",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0053",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0053",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0053",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0053",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0053",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0054",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0054",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0054",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0054",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0054",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0055",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0055",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0055",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0055",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0055",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0056",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0056",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0056",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0056",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0056",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0057",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0057",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0057",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0057",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0057",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0058",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0058",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0058",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0058",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0058",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0059",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0059",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0059",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0059",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0059",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0060",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0060",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0060",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0060",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0060",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0061",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0061",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0061",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0061",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0061",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0062",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0062",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0062",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0062",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0062",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0063",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0063",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0063",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0063",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0063",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0064",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0064",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0064",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0064",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0064",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0065",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0065",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "PASS",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0065",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0065",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0065",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0066",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0066",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "PASS",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0066",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0066",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0066",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0067",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0067",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "PASS",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0067",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0067",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0067",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0068",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0068",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "PASS",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0068",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0068",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0068",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0069",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0069",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "PASS",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0069",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0069",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0069",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0070",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0070",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0070",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0070",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0070",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0071",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0071",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0071",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0071",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0071",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0072",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0072",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0072",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0072",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0072",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0073",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0073",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0073",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0073",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0073",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0074",
+      "mode": "stale-all",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0074",
+      "mode": "conflict-latest-true",
+      "business_truth": "FAIL",
+      "oracle": "CONFLICT",
+      "baseline": "FAIL",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0074",
+      "mode": "missing-rto",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0074",
+      "mode": "missing-capacity",
+      "business_truth": "FAIL",
+      "oracle": "FAIL",
+      "baseline": "FAIL",
+      "assurance_lab": "FAIL"
+    },
+    {
+      "case_id": "F0074",
+      "mode": "stale-rpo",
+      "business_truth": "FAIL",
+      "oracle": "EXPIRED",
+      "baseline": "FAIL",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0075",
+      "mode": "stale-all",
+      "business_truth": "PASS",
+      "oracle": "EXPIRED",
+      "baseline": "PASS",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0075",
+      "mode": "conflict-latest-true",
+      "business_truth": "PASS",
+      "oracle": "CONFLICT",
+      "baseline": "PASS",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0075",
+      "mode": "missing-rto",
+      "business_truth": "PASS",
+      "oracle": "UNKNOWN",
+      "baseline": "FAIL",
+      "assurance_lab": "UNKNOWN"
+    },
+    {
+      "case_id": "F0075",
+      "mode": "missing-capacity",
+      "business_truth": "PASS",
+      "oracle": "UNKNOWN",
+      "baseline": "FAIL",
+      "assurance_lab": "UNKNOWN"
+    },
+    {
+      "case_id": "F0075",
+      "mode": "stale-rpo",
+      "business_truth": "PASS",
+      "oracle": "EXPIRED",
+      "baseline": "PASS",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0076",
+      "mode": "stale-all",
+      "business_truth": "PASS",
+      "oracle": "EXPIRED",
+      "baseline": "PASS",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0076",
+      "mode": "conflict-latest-true",
+      "business_truth": "PASS",
+      "oracle": "CONFLICT",
+      "baseline": "PASS",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0076",
+      "mode": "missing-rto",
+      "business_truth": "PASS",
+      "oracle": "UNKNOWN",
+      "baseline": "FAIL",
+      "assurance_lab": "UNKNOWN"
+    },
+    {
+      "case_id": "F0076",
+      "mode": "missing-capacity",
+      "business_truth": "PASS",
+      "oracle": "UNKNOWN",
+      "baseline": "FAIL",
+      "assurance_lab": "UNKNOWN"
+    },
+    {
+      "case_id": "F0076",
+      "mode": "stale-rpo",
+      "business_truth": "PASS",
+      "oracle": "EXPIRED",
+      "baseline": "PASS",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0077",
+      "mode": "stale-all",
+      "business_truth": "PASS",
+      "oracle": "EXPIRED",
+      "baseline": "PASS",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0077",
+      "mode": "conflict-latest-true",
+      "business_truth": "PASS",
+      "oracle": "CONFLICT",
+      "baseline": "PASS",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0077",
+      "mode": "missing-rto",
+      "business_truth": "PASS",
+      "oracle": "UNKNOWN",
+      "baseline": "FAIL",
+      "assurance_lab": "UNKNOWN"
+    },
+    {
+      "case_id": "F0077",
+      "mode": "missing-capacity",
+      "business_truth": "PASS",
+      "oracle": "UNKNOWN",
+      "baseline": "FAIL",
+      "assurance_lab": "UNKNOWN"
+    },
+    {
+      "case_id": "F0077",
+      "mode": "stale-rpo",
+      "business_truth": "PASS",
+      "oracle": "EXPIRED",
+      "baseline": "PASS",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0078",
+      "mode": "stale-all",
+      "business_truth": "PASS",
+      "oracle": "EXPIRED",
+      "baseline": "PASS",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0078",
+      "mode": "conflict-latest-true",
+      "business_truth": "PASS",
+      "oracle": "CONFLICT",
+      "baseline": "PASS",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0078",
+      "mode": "missing-rto",
+      "business_truth": "PASS",
+      "oracle": "UNKNOWN",
+      "baseline": "FAIL",
+      "assurance_lab": "UNKNOWN"
+    },
+    {
+      "case_id": "F0078",
+      "mode": "missing-capacity",
+      "business_truth": "PASS",
+      "oracle": "UNKNOWN",
+      "baseline": "FAIL",
+      "assurance_lab": "UNKNOWN"
+    },
+    {
+      "case_id": "F0078",
+      "mode": "stale-rpo",
+      "business_truth": "PASS",
+      "oracle": "EXPIRED",
+      "baseline": "PASS",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0079",
+      "mode": "stale-all",
+      "business_truth": "PASS",
+      "oracle": "EXPIRED",
+      "baseline": "PASS",
+      "assurance_lab": "EXPIRED"
+    },
+    {
+      "case_id": "F0079",
+      "mode": "conflict-latest-true",
+      "business_truth": "PASS",
+      "oracle": "CONFLICT",
+      "baseline": "PASS",
+      "assurance_lab": "CONFLICT"
+    },
+    {
+      "case_id": "F0079",
+      "mode": "missing-rto",
+      "business_truth": "PASS",
+      "oracle": "UNKNOWN",
+      "baseline": "FAIL",
+      "assurance_lab": "UNKNOWN"
+    },
+    {
+      "case_id": "F0079",
+      "mode": "missing-capacity",
+      "business_truth": "PASS",
+      "oracle": "UNKNOWN",
+      "baseline": "FAIL",
+      "assurance_lab": "UNKNOWN"
+    },
+    {
+      "case_id": "F0079",
+      "mode": "stale-rpo",
+      "business_truth": "PASS",
+      "oracle": "EXPIRED",
+      "baseline": "PASS",
+      "assurance_lab": "EXPIRED"
+    }
+  ]
+}

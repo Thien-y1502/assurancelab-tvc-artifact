@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "check": "observed information is finite and positive semidefinite",
+      "status": "PASS"
+    },
+    {
+      "check": "standard errors are finite and non-negative",
+      "detail": [
+        0.1950837211337068,
+        0.20396778511133665
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "Wald hazard-ratio intervals are finite and ordered",
+      "detail": {
+        "lower": [
+          5.957707025865257,
+          9.824603643105261
+        ],
+        "upper": [
+          12.799419452597702,
+          21.854980606031845
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "check": "uncertainty calculation is deterministic",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline remains explicitly non-superiority",
+      "status": "PASS"
+    }
+  ],
+  "claim_state": "P3_COX_WALD_UNCERTAINTY_LOCAL_PASS",
+  "coefficients": [
+    2.167042747239065,
+    2.6846593280975273
+  ],
+  "hazard_ratio_ci95": [
+    {
+      "lower": 5.957707025865257,
+      "upper": 12.799419452597702
+    },
+    {
+      "lower": 9.824603643105261,
+      "upper": 21.854980606031845
+    }
+  ],
+  "interpretation": "The host-independent Cox mathematical baseline now includes finite Wald standard errors and 95% hazard-ratio intervals on the frozen P3 fixture. This remains a mathematical reimplementation; proportional-hazards diagnostics, package reproduction, external validity and superiority are not claimed.",
+  "iterations": 6,
+  "not_tested": [
+    "Schoenfeld/proportional-hazards diagnostics",
+    "lifelines/scikit-survival package reproduction",
+    "external telemetry",
+    "P3 novelty or Q1 readiness"
+  ],
+  "solver_residual": 6.645616768747157e-12,
+  "stage": 147,
+  "standard_errors": [
+    0.1950837211337068,
+    0.20396778511133665
+  ],
+  "status": "CONDITIONAL_PASS"
+}
