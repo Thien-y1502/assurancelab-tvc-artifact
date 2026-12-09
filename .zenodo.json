@@ -1,16 +1,13 @@
 {
   "title": "Temporal Validity Contracts for Continuous Security Telemetry: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducibility scripts, CISA KEV longitudinal benchmark data, and vector figure generators for two-layer temporal validity contracts.",
+  "description": "Reproducibility scripts, CISA KEV longitudinal benchmark data with paired bootstrap & sensitivity sweeps, and vector figure generators for two-layer temporal validity contracts.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "temporal-validity",
-    "security-telemetry",
-    "survival-analysis",
-    "cisa-kev",
-    "reproducibility"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {

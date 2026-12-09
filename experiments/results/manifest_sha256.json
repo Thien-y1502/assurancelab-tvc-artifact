@@ -6,5 +6,17 @@
   },
   "platform": "Windows-11-10.0.26300-SP0",
   "python_version": "3.12.10",
-  "total_runtime_seconds": 5.538
+  "total_runtime_seconds": 5.538,
+  "kev_paired_stats_and_yearly.csv": {
+    "bytes": 3473,
+    "sha256": "2df999f068a43ef67433bda6279be5565ed7e3c30744ca6b6f00ebf1ce76f7ac"
+  },
+  "kev_parameter_sensitivity.csv": {
+    "bytes": 3291,
+    "sha256": "c2cfc31186bd1a2179b136741f2627bb384c756ad27e426e1bf02f240727a78c"
+  },
+  "kev_sensitivity_summary.json": {
+    "bytes": 18519,
+    "sha256": "8755214358d869a58a7c331682d8821b2a1f30599f633a9e15e3c8abcb068d52"
+  }
 }

@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility scripts, CISA KEV longitudinal benchmark data, and vector figure generators for two-layer temporal validity contracts.
+Reproducibility scripts, CISA KEV longitudinal benchmark data with paired bootstrap & sensitivity sweeps, and vector figure generators for two-layer temporal validity contracts.
 
 ## Repository Structure
 
