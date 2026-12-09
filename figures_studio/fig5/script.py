@@ -23,7 +23,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.20), gridspec_kw={"width_ratios": [1.12, 1.0]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.75), gridspec_kw={"width_ratios": [1.12, 1.0]}, constrained_layout=True
 )
 
 diffs = np.sort([float(r["event_minus_poll"]) for r in rows])
@@ -55,7 +55,6 @@ ax1.set_xlabel(r"Sorted rank ($D_i = X_{i,e} - X_{i,p}$)")
 ax1.set_ylabel(r"Paired diff. $D_i$ (s)")
 ax1.set_title(r"(a) Paired exposure contrasts ($N=180$)")
 qk.style_axes(ax1)
-ax1.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
 for key, lbl, col, ls in [
     ("validity-aware-event", "Event-Aware (0.04536 s)", OI["orange"], "-"),
@@ -72,7 +71,7 @@ ax2.set_xlabel(r"Stale exposure $X^{\mathrm{exp}}_\pi$ (s)")
 ax2.set_ylabel("Cumulative fraction")
 ax2.set_title("(b) Cohort exposure ECDFs")
 qk.style_axes(ax2)
-ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1")
+qk.place_top_legend(fig, ncol=4, y=1.01, fontsize=8.6)
 
 qk.export_figure(
     fig, OUT, "fig5", overleaf_pdf=OVERLEAF_PDF,

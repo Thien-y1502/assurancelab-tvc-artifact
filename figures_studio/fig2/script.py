@@ -23,7 +23,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    2, 1, figsize=(7.16, 4.45), gridspec_kw={"height_ratios": [1.35, 1.0]}, constrained_layout=True
+    2, 1, figsize=(7.16, 4.85), gridspec_kw={"height_ratios": [1.35, 1.0]}, constrained_layout=True
 )
 
 ax1.axvspan(0.00, 0.14, color="#EAF7F1", alpha=0.80, zorder=0)
@@ -63,7 +63,7 @@ ax1.set_yticklabels(["Invalidity\nReflected (0)", "Stale\nAffirm. (1)"])
 ax1.set_xlabel("Elapsed time across benchmark horizon (s)")
 ax1.set_title("(a) Six-phase stale-assurance exposure timeline")
 qk.style_axes(ax1, grid="")
-ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1")
+qk.place_top_legend(fig, ncol=2, y=1.01, fontsize=8.8)
 
 # Panel (b): Recorded 6-Stage Local Temporal Trace (2 rows x 3 cols so >= 9.0 pt fits comfortably)
 ax2.set_xlim(0, 12.0)

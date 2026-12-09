@@ -24,7 +24,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2, ax3) = plt.subplots(
-    1, 3, figsize=(7.16, 3.25), gridspec_kw={"width_ratios": [1.18, 1.15, 0.92]}, constrained_layout=True
+    1, 3, figsize=(7.16, 3.75), gridspec_kw={"width_ratios": [1.18, 1.15, 0.92]}, constrained_layout=True
 )
 
 # Panel (a): 8 Semantic Fixtures agreement heatmap
@@ -87,7 +87,6 @@ ax2.set_ylabel("Matched cases (/80)")
 ax2.set_title(r"(b) Matrix ($N=400$)")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-ax2.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1")
 
 # Panel (c): 13 Docker Business Scenarios
 dock_rows = [r for r in rows if r["panel"] == "docker"]
@@ -117,7 +116,7 @@ ax3.set_ylabel("Agreement (%)")
 ax3.set_title(r"(c) Docker ($N=13$)")
 qk.style_axes(ax3)
 ax3.grid(axis="x", visible=False)
-ax3.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1")
+qk.place_top_legend(fig, ncol=5, y=1.01, fontsize=8.8)
 
 qk.export_figure(
     fig, OUT, "fig3", overleaf_pdf=OVERLEAF_PDF,

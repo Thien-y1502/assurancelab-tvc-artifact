@@ -31,7 +31,7 @@
   oarr/.style={->, line width=1.15pt, rounded corners=3pt},
   lblpill/.style={
     font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
-    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+    inner sep=2.5pt, rounded corners=1.5pt, align=center
   },
   box/.style={
     draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
@@ -94,28 +94,28 @@
 % =====================================================================
 % LOWER ENGINEERING LAYER: 4 flush cards aligned column-for-column below u1..u4
 % =====================================================================
-\node[box=oiGreen, text width=4.10cm, minimum height=2.20cm, below=2.35cm of u1] (l1) {
+\node[box=oiGreen, text width=4.10cm, minimum height=2.20cm, below=2.75cm of u1] (l1) {
   \btitle{Telemetry Collector $E$}\\[4pt]
   Submitted multiset $e_i$:\\
   $(a, v, s, t_o, t_x, p, h)$\\
   Unrelated $s(e)\neq s$ filtered
 };
 
-\node[box=oiGold, text width=4.10cm, minimum height=2.20cm, below=2.35cm of u2] (l2) {
+\node[box=oiGold, text width=4.10cm, minimum height=2.20cm, below=2.75cm of u2] (l2) {
   \btitle{Configured Guard Pipeline}\\[4pt]
   Subject slice $E_s$, trust\\
   checks, consistency across\\
   multiple records, $t$ check
 };
 
-\node[box=oiGreen, text width=4.20cm, minimum height=2.20cm, below=2.35cm of u3] (l3) {
+\node[box=oiGreen, text width=4.20cm, minimum height=2.20cm, below=2.75cm of u3] (l3) {
   \btitle{Reason-Preserving Engine}\\[4pt]
   Alg.~1: $\max_{\prec} Z$ + full\\
   reason set $R(C,E,t)$\\
   Fail-closed non-affirmation
 };
 
-\node[box=oiOrange, text width=4.10cm, minimum height=2.20cm, below=2.35cm of u4] (l4) {
+\node[box=oiOrange, text width=4.10cm, minimum height=2.20cm, below=2.75cm of u4] (l4) {
   \btitle{Observation Scheduler $\pi$}\\[4pt]
   Fixed TTL vs.\ Periodic\\
   Polling ($h$) vs.\ Event-Aware\\
@@ -144,20 +144,20 @@
   (Ubox.west |- midY) -- (Ubox.east |- midY);
 
 \coordinate (gap23) at ($(u2.east)!0.50!(u3.west)$);
-\node[lblpill, text=oiSlate, draw=oiSlate!60, line width=0.65pt]
-  at (gap23 |- midY) {Info.\ Boundary\\$W_t$ vs.\ $E_s$};
+\node[lblpill, text=oiSlate, anchor=south]
+  at ($(gap23 |- midY) + (0, 6pt)$) {Info.\ Boundary\\$W_t$ vs.\ $E_s$};
 
 \draw[oarr, oiBlue] (u1.south) -- (l1.north);
-\node[lblpill, text=oiBlue] at (u1.south |- midY) {Contract $C_s, \mathcal{R}_s$};
+\node[lblpill, text=oiBlue, anchor=west] at ($(u1.south |- midY) + (3pt, 12pt)$) {Contract $C_s, \mathcal{R}_s$};
 
 \draw[oarr, oiGreen] (l2.north) -- (u2.south);
-\node[lblpill, text=oiGreen] at (u2.south |- midY) {Admitted $E_j(C_s, t)$};
+\node[lblpill, text=oiGreen, anchor=east] at ($(u2.south |- midY) + (-3pt, 12pt)$) {Admitted $E_j(C_s, t)$};
 
 \draw[oarr, oiPurple, dashed] (u3.south) -- (l3.north);
-\node[lblpill, text=oiPurple] at (u3.south |- midY) {State $\max_{\prec}$ \& $R$};
+\node[lblpill, text=oiPurple, anchor=west] at ($(u3.south |- midY) + (3pt, 12pt)$) {State $\max_{\prec}$ \& $R$};
 
 \draw[oarr, oiOrange, dashed] (l4.north) -- (u4.south);
-\node[lblpill, text=oiOrange] at (u4.south |- midY) {Censored $X_\pi, \delta_\pi$};
+\node[lblpill, text=oiOrange, anchor=east] at ($(u4.south |- midY) + (-3pt, 12pt)$) {Censored $X_\pi, \delta_\pi$};
 
 \end{tikzpicture}
 \end{document}

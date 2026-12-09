@@ -22,7 +22,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.20), gridspec_kw={"width_ratios": [1.15, 1.0]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.55), gridspec_kw={"width_ratios": [1.15, 1.0]}, constrained_layout=True
 )
 
 km_rows = [r for r in rows if r["panel"] == "km_curve"]
@@ -60,7 +60,7 @@ ax1.set_xlabel("Elapsed time after drift (s)")
 ax1.set_ylabel(r"Undetected $\widehat{S}_\pi(u)$")
 ax1.set_title(r"(a) Kaplan--Meier survival ($N=180$)")
 qk.style_axes(ax1)
-ax1.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1")
+qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=9.0)
 
 order = [
     ("validity-aware-event", "Event-Aware\n(7.8% cens.)", OI["orange"], "D"),
