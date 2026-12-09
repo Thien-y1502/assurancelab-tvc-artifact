@@ -23,7 +23,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.75), gridspec_kw={"width_ratios": [1.12, 1.0]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.30), gridspec_kw={"width_ratios": [1.12, 1.0]}, constrained_layout=True
 )
 
 diffs = np.sort([float(r["event_minus_poll"]) for r in rows])
@@ -40,7 +40,8 @@ mask_slow = diffs > 1e-10
 ax1.axvspan(0, n_fast - 0.5, color="#EAF7F1", alpha=0.65, zorder=0)
 ax1.axvspan(n_fast + n_tie - 0.5, len(diffs) - 1, color="#FFF0E6", alpha=0.65, zorder=0)
 ax1.axhline(0.0, color=OI["slate"], ls="-", lw=1.0, zorder=2)
-ax1.axhline(mean_d, color=OI["blue"], ls="--", lw=1.2, label=f"Mean = {mean_d:+.5f} s", zorder=3)
+mean_sign = "\u2212" if mean_d < 0 else "+"
+ax1.axhline(mean_d, color=OI["blue"], ls="--", lw=1.2, label=f"Mean = {mean_sign}{abs(mean_d):.5f} s", zorder=3)
 
 ax1.plot(idx[mask_fast], diffs[mask_fast], "o", ms=3.5, color=OI["green"], label=f"Event shorter ({n_fast})", zorder=4)
 ax1.plot(idx[mask_tie], diffs[mask_tie], "s", ms=3.6, color=OI["slate"], label=f"Tie ({n_tie})", zorder=4)
@@ -71,7 +72,7 @@ ax2.set_xlabel(r"Stale exposure $X^{\mathrm{exp}}_\pi$ (s)")
 ax2.set_ylabel("Cumulative fraction")
 ax2.set_title("(b) Cohort exposure ECDFs")
 qk.style_axes(ax2)
-qk.place_top_legend(fig, ncol=4, y=1.01, fontsize=8.6)
+qk.place_top_legend(fig, ncol=4, fontsize=8.6)
 
 qk.export_figure(
     fig, OUT, "fig5", overleaf_pdf=OVERLEAF_PDF,

@@ -23,7 +23,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.25), gridspec_kw={"width_ratios": [1.18, 1.0]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.35), gridspec_kw={"width_ratios": [1.18, 1.0]}, constrained_layout=True
 )
 
 drift_rows = [r for r in rows if r["panel"] == "drift"]
@@ -36,7 +36,8 @@ for j, r in enumerate(drift_rows):
     col = OI["orange"] if val > 0 else OI["blue"]
     ax1.plot([0.0, val], [j, j], color=col, lw=2.0, alpha=0.75, zorder=3)
     ax1.plot(val, j, "D" if val > 0 else "o", color=col, ms=6.0, zorder=4)
-    lbl = f"{val:+.5f} ({e_b}/{p_b}/{tie})"
+    sign_s = "\u2212" if val < 0 else "+"
+    lbl = f"{sign_s}{abs(val):.5f} ({e_b}/{p_b}/{tie})"
     if val < 0:
         ax1.text(0.0025, j, lbl, fontsize=9.0, color=col, fontweight="bold", ha="left", va="center")
     else:
@@ -70,12 +71,12 @@ for policy, lbl, col, mk, ls in [
 ax2.set_xticks(x)
 ax2.set_xticklabels([f"S{i+1}\n({s[-4:]})" for i, s in enumerate(seeds)])
 ax2.set_xlim(-0.35, 2.35)
-ax2.set_ylim(0, 82)
+ax2.set_ylim(0, 76)
 ax2.set_ylabel("Censored (% of 60)")
 ax2.set_title("(b) Three-seed censoring")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-ax2.legend(loc="center", bbox_to_anchor=(0.50, 0.54), frameon=True, facecolor="white", edgecolor="#CBD5E1")
+qk.place_panel_top_legend(ax2, ncol=1, fontsize=8.5, pad=4.0)
 
 qk.export_figure(
     fig, OUT, "fig6", overleaf_pdf=OVERLEAF_PDF,

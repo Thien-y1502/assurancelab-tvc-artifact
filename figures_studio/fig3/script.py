@@ -24,7 +24,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2, ax3) = plt.subplots(
-    1, 3, figsize=(7.16, 3.75), gridspec_kw={"width_ratios": [1.18, 1.15, 0.92]}, constrained_layout=True
+    1, 3, figsize=(7.16, 3.35), gridspec_kw={"width_ratios": [1.18, 1.18, 0.92]}, constrained_layout=True
 )
 
 # Panel (a): 8 Semantic Fixtures agreement heatmap
@@ -72,19 +72,20 @@ typed_vals = [int(r["m1"]) for r in adv_rows]
 base_vals = [int(r["m2"]) for r in adv_rows]
 false_app = [int(r["m3"]) for r in adv_rows]
 
-w = 0.36
-ax2.bar(x_adv - w / 2, typed_vals, width=w, color=OI["blue"], label="Typed (80/80)")
-ax2.bar(x_adv + w / 2, base_vals, width=w, color=OI["orange"], label="Threshold")
+w = 0.34
+ax2.bar(x_adv - w / 2 - 0.02, typed_vals, width=w, color=OI["blue"], label="Typed")
+ax2.bar(x_adv + w / 2 + 0.02, base_vals, width=w, color=OI["orange"], label="Threshold")
 for i, (tv, bv, fa) in enumerate(zip(typed_vals, base_vals, false_app)):
-    ax2.text(i - w / 2, tv + 2.0, f"{tv}", ha="center", va="bottom", fontsize=9.0, rotation=90, color=OI["blue"], fontweight="bold")
+    ax2.text(i - w / 2 - 0.02, tv + 1.8, f"{tv}", ha="center", va="bottom", fontsize=8.8, rotation=90, color=OI["blue"], fontweight="bold")
     lbl_b = f"{bv} ({fa}F)" if fa > 0 else f"{bv}"
-    ax2.text(i + w / 2, bv + 2.0, lbl_b, ha="center", va="bottom", fontsize=9.0, rotation=90, color=OI["orange"], fontweight="bold")
+    ax2.text(i + w / 2 + 0.02, bv + 2.2, lbl_b, ha="center", va="bottom", fontsize=8.8, rotation=90, color=OI["orange"], fontweight="bold")
 
 ax2.set_xticks(x_adv)
 ax2.set_xticklabels(mode_labels)
-ax2.set_ylim(0, 128)
+ax2.set_yticks([0, 20, 40, 60, 80])
+ax2.set_ylim(0, 96)
 ax2.set_ylabel("Matched cases (/80)")
-ax2.set_title(r"(b) Matrix ($N=400$)")
+ax2.set_title(r"(b) Matrix ($N=400$; F: false)")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
 
@@ -111,12 +112,13 @@ for mkey, mlbl, col, dx in methods:
 
 ax3.set_xticks(x_doc)
 ax3.set_xticklabels(["Single\n(7)", "Multi\n(6)"])
-ax3.set_ylim(0, 132)
+ax3.set_yticks([0, 20, 40, 60, 80, 100])
+ax3.set_ylim(0, 118)
 ax3.set_ylabel("Agreement (%)")
 ax3.set_title(r"(c) Docker ($N=13$)")
 qk.style_axes(ax3)
 ax3.grid(axis="x", visible=False)
-qk.place_top_legend(fig, ncol=5, y=1.01, fontsize=8.8)
+qk.place_top_legend(fig, ncol=4, fontsize=8.8)
 
 qk.export_figure(
     fig, OUT, "fig3", overleaf_pdf=OVERLEAF_PDF,

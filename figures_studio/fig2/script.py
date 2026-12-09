@@ -23,7 +23,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    2, 1, figsize=(7.16, 4.85), gridspec_kw={"height_ratios": [1.35, 1.0]}, constrained_layout=True
+    2, 1, figsize=(7.16, 4.40), gridspec_kw={"height_ratios": [1.32, 1.0]}, constrained_layout=True
 )
 
 ax1.axvspan(0.00, 0.14, color="#EAF7F1", alpha=0.80, zorder=0)
@@ -52,9 +52,9 @@ ax1.text(0.07, 1.17, "1. Valid\n(Affirm.)", fontsize=9.0, color="#006B4E", ha="c
 ax1.text(0.146, 1.33, r"2. Drift ($T_d$)", fontsize=9.0, color=OI["slate"], ha="left", va="center", fontweight="bold")
 ax1.text(0.57, 1.17, r"6. Re-Verify ($H=0.70$ s)", fontsize=9.0, color="#444444", ha="center", va="center", fontweight="bold")
 
-qk.ortho_callout(ax1, r"3. Event ($T_{\mathrm{evt}}$)", xy=(0.18, 0.86), xytext=(0.31, 1.15), color=OI["green"], mode="hv", fontsize=9.0)
-qk.ortho_callout(ax1, "4. Poll\n(may precede)", xy=(0.24, 0.56), xytext=(0.34, 0.78), color=OI["blue"], mode="hv", fontsize=9.0)
-qk.ortho_callout(ax1, r"5. TTL ($t_x$)", xy=(0.44, 0.42), xytext=(0.56, 0.65), color=OI["orange"], mode="hv", fontsize=9.0)
+qk.add_clean_lateral_callout(ax1, xy=(0.18, 0.86), xytext=(0.31, 1.15), text=r"3. Event ($T_{\mathrm{evt}}$)", color=OI["green"], side="right", ha="center", shrinkB=5.0, fontsize=9.0)
+qk.add_clean_lateral_callout(ax1, xy=(0.24, 0.56), xytext=(0.35, 0.62), text="4. Poll\n(may precede)", color=OI["blue"], side="right", ha="center", shrinkB=5.0, fontsize=9.0)
+qk.add_clean_lateral_callout(ax1, xy=(0.44, 0.42), xytext=(0.56, 0.62), text=r"5. TTL ($t_x$)", color=OI["orange"], side="right", ha="center", shrinkB=5.0, fontsize=9.0)
 
 ax1.set_xlim(0.00, 0.70)
 ax1.set_ylim(-0.06, 1.46)
@@ -63,11 +63,11 @@ ax1.set_yticklabels(["Invalidity\nReflected (0)", "Stale\nAffirm. (1)"])
 ax1.set_xlabel("Elapsed time across benchmark horizon (s)")
 ax1.set_title("(a) Six-phase stale-assurance exposure timeline")
 qk.style_axes(ax1, grid="")
-qk.place_top_legend(fig, ncol=2, y=1.01, fontsize=8.8)
+qk.place_top_legend(fig, ncol=2, fontsize=8.8)
 
 # Panel (b): Recorded 6-Stage Local Temporal Trace (2 rows x 3 cols so >= 9.0 pt fits comfortably)
 ax2.set_xlim(0, 12.0)
-ax2.set_ylim(0, 3.05)
+ax2.set_ylim(0, 3.25)
 ax2.axis("off")
 ax2.set_title("(b) Six-stage recorded local trace (arrows indicate fixture order, not Markov chains)")
 
@@ -91,10 +91,10 @@ short_notes = [
 
 # 2x3 orthogonal snake layout: Top row t0 -> t1 -> t2; orthogonal drop -> Bottom row t3 -> t4 -> t5
 coords = [
-    (2.0, 2.22), (6.0, 2.22), (10.0, 2.22),
-    (2.0, 0.72), (6.0, 0.72), (10.0, 0.72),
+    (2.0, 2.42), (6.0, 2.42), (10.0, 2.42),
+    (2.0, 0.66), (6.0, 0.66), (10.0, 0.66),
 ]
-bw, bh = 3.35, 1.02
+bw, bh = 3.35, 0.96
 
 for idx, (tr, (cx, cy), (ec, fc), sn) in enumerate(zip(trace_rows, coords, box_colors, short_notes)):
     patch = FancyBboxPatch(
@@ -113,7 +113,7 @@ for a, b in [(0, 1), (1, 2), (3, 4), (4, 5)]:
     ax2.add_patch(FancyArrowPatch((x1, yy), (x2, yy), arrowstyle="-|>,head_length=4.5,head_width=2.8", lw=1.2, color=OI["slate"], zorder=4))
 
 # Orthogonal connector from t2.south -> mid -> t3.north
-y_mid = 1.47
+y_mid = 1.54
 x_r, y_top_b = coords[2][0], coords[2][1] - bh / 2 - 0.04
 x_l, y_bot_t = coords[3][0], coords[3][1] + bh / 2 + 0.04
 ax2.plot([x_r, x_r, x_l], [y_top_b, y_mid, y_mid], color=OI["slate"], lw=1.2, zorder=4)

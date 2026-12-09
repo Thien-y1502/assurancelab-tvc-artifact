@@ -22,7 +22,7 @@ OI = qk.OI
 rows = list(csv.DictReader((OUT / "plot_data.csv").open(encoding="utf-8")))
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.55), gridspec_kw={"width_ratios": [1.15, 1.0]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.25), gridspec_kw={"width_ratios": [1.15, 1.0]}, constrained_layout=True
 )
 
 km_rows = [r for r in rows if r["panel"] == "km_curve"]
@@ -46,10 +46,10 @@ for m, label, col, ls, mk in styles:
         ax1.step(xs + [last_observed_ttl], ys + [ys[-1]], where="post", label=f"{label} ({ev_cnt}/180)", color=col, ls=ls, lw=1.9, zorder=3)
         ax1.plot([last_observed_ttl, 0.70], [ys[-1], ys[-1]], linestyle=":", color=col, lw=1.9, zorder=3)
         ax1.axvline(last_observed_ttl, color=col, linestyle="--", alpha=0.65, lw=1.0, zorder=2)
-        qk.ortho_callout(
-            ax1, "Risk set empty\nafter 0.29161 s",
-            xy=(last_observed_ttl, ys[-1]), xytext=(0.49, 0.56),
-            color="#6A2C50", mode="vh", fontsize=9.0,
+        qk.add_clean_lateral_callout(
+            ax1, xy=(last_observed_ttl, ys[-1]), xytext=(0.50, 0.62),
+            text="Risk set empty\nafter 0.29161 s",
+            color="#6A2C50", side="right", ha="center", shrinkB=5.0, fontsize=9.0,
         )
     else:
         ax1.step(xs + [0.70], ys + [ys[-1]], where="post", label=f"{label} ({ev_cnt}/180)", color=col, ls=ls, lw=1.9, zorder=4)
@@ -58,9 +58,9 @@ ax1.set_xlim(0.0, 0.70)
 ax1.set_ylim(-0.02, 1.04)
 ax1.set_xlabel("Elapsed time after drift (s)")
 ax1.set_ylabel(r"Undetected $\widehat{S}_\pi(u)$")
-ax1.set_title(r"(a) Kaplan--Meier survival ($N=180$)")
+ax1.set_title("(a) Kaplan\u2013Meier survival ($N=180$)")
 qk.style_axes(ax1)
-qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=9.0)
+qk.place_top_legend(fig, ncol=3, fontsize=8.8)
 
 order = [
     ("validity-aware-event", "Event-Aware\n(7.8% cens.)", OI["orange"], "D"),

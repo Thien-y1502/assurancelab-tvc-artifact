@@ -25,7 +25,7 @@ cohort = {r["group"]: r for r in rows if r["panel"] == "cohort_rmst"}
 strata = {r["group"]: r for r in rows if r["panel"] == "stratum"}
 
 fig, (ax1, ax2) = plt.subplots(
-    1, 2, figsize=(7.16, 3.55), gridspec_kw={"width_ratios": [1.0, 1.15]}, constrained_layout=True
+    1, 2, figsize=(7.16, 3.30), gridspec_kw={"width_ratios": [1.0, 1.22]}, constrained_layout=True
 )
 
 # Panel (a): 21-day RMST and overdue censoring rate across all 1,815 KEV CVEs
@@ -82,23 +82,30 @@ for j, (col_key, lbl, col, pat) in enumerate(ov_arms):
         if h > 0:
             ax2.text(
                 b.get_x() + b.get_width() / 2, h + 1.8, f"{h:.1f}%",
-                ha="center", va="bottom", fontsize=9.0, rotation=90, color="#111827", zorder=5,
+                ha="center", va="bottom", fontsize=8.8, rotation=90, color="#111827", zorder=5,
+            )
+        else:
+            ax2.text(
+                b.get_x() + b.get_width() / 2, 1.8, "0%",
+                ha="center", va="bottom", fontsize=8.5, rotation=90, color=OI["slate"], zorder=5,
             )
 
 qk.add_clean_lateral_callout(
-    ax2, xy=(0.14, 58.0), xytext=(0.95, 118.0),
+    ax2, xy=(-0.10, 68.0), xytext=(-0.82, 92.0),
     text="3 Sunday pairs\n(poll earlier)",
-    color=OI["blue"], side="right", shrinkB=5.0, fontsize=9.0,
+    color=OI["blue"], side="left", ha="center", shrinkB=5.0, fontsize=8.8,
 )
 
 ax2.set_xticks(xs)
 ax2.set_xticklabels([lbl for _, lbl in st_specs])
-ax2.set_ylim(0, 144)
+ax2.set_xlim(-1.45, 3.55)
+ax2.set_yticks([0, 20, 40, 60, 80, 100])
+ax2.set_ylim(0, 118)
 ax2.set_ylabel("Overdue censoring rate (%)")
 ax2.set_title("(b) Statutory deadline misses by window")
 qk.style_axes(ax2)
 ax2.grid(axis="x", visible=False)
-qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=9.0)
+qk.place_top_legend(fig, ncol=3, fontsize=8.8)
 
 qk.export_figure(
     fig, OUT, "fig7", overleaf_pdf=OVERLEAF_PDF,
