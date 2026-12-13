@@ -1,22 +1,28 @@
 {
   "stem": "fig1",
-  "renderer": "LaTeX_TikZ_Standalone_Tectonic_0.17.0",
+  "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T03:17:51.495853+00:00",
-  "dpi_png": 600,
-  "source_tex": "fig1.tikz.tex",
+  "generated_utc": "2026-12-13T09:08:51.400917+00:00",
+  "dpi_png": 300,
   "outputs": {
     "pdf": {
       "file": "fig1.pdf",
-      "sha256": "5a69393195547566364fb28e6c77a2f9a2382d8af706e3b57ea9dfa499a67cf6"
-    },
-    "png": {
-      "file": "fig1.png",
-      "sha256": "ed4969b31339fbba3086f81e9ec79aedcb820de0ac849a31919fb7a920dd846f"
+      "sha256": "9e541882656c9e8a1e545a59a35b5617d8fe71be301673f68e277f1fca6c263f"
     },
     "svg": {
       "file": "fig1.svg",
-      "sha256": "928f1d2a83408c1befa278880c6c2c7fe596e389640a1127b9af772ad8373620"
+      "sha256": "555875e0fdc701ca8cd21f4fa16e0801108dcb971477bb5780470fb7b1905bb7"
+    },
+    "png": {
+      "file": "fig1.png",
+      "sha256": "90c2ddb7706ac60131d9ccccc4821ba5ccf10a50e5ddb63c73d650525bfc3d89"
     }
-  }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "79205fe98b36a435c80f36942459c0f03f72de5ca7d5315824d807c5b249f342"
+    }
+  ],
+  "notes": "V4 IEEE-readable large-typography upgrade of Temporal Validity Contract Architecture."
 }

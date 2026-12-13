@@ -91,14 +91,14 @@ for j, (col_key, lbl, col, pat) in enumerate(ov_arms):
             )
 
 qk.add_clean_lateral_callout(
-    ax2, xy=(-0.10, 68.0), xytext=(-0.82, 92.0),
+    ax2, xy=(-0.08, 69.0), xytext=(-0.80, 92.0),
     text="3 Sunday pairs\n(poll earlier)",
     color=OI["blue"], side="left", ha="center", shrinkB=5.0, fontsize=8.8,
 )
 
 ax2.set_xticks(xs)
 ax2.set_xticklabels([lbl for _, lbl in st_specs])
-ax2.set_xlim(-1.45, 3.55)
+ax2.set_xlim(-1.66, 3.55)
 ax2.set_yticks([0, 20, 40, 60, 80, 100])
 ax2.set_ylim(0, 118)
 ax2.set_ylabel("Overdue censoring rate (%)")

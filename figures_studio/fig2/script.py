@@ -69,7 +69,7 @@ qk.place_top_legend(fig, ncol=2, fontsize=8.8)
 ax2.set_xlim(0, 12.0)
 ax2.set_ylim(0, 3.25)
 ax2.axis("off")
-ax2.set_title("(b) Six-stage recorded local trace (arrows indicate fixture order, not Markov chains)")
+ax2.set_title("(b) Six-step observed local trace (arrows indicate fixture order, not Markov chains)")
 
 trace_rows = [r for r in rows if r["panel"] == "trace179"]
 box_colors = [
@@ -103,21 +103,21 @@ for idx, (tr, (cx, cy), (ec, fc), sn) in enumerate(zip(trace_rows, coords, box_c
         linewidth=1.25, edgecolor=ec, facecolor=fc, zorder=3,
     )
     ax2.add_patch(patch)
-    ax2.text(cx, cy + 0.19, f"Stage t{idx}: {tr['state']}", fontsize=9.2, fontweight="bold", color=ec, ha="center", va="center", zorder=5)
+    ax2.text(cx, cy + 0.19, f"Step t{idx}: {tr['state']}", fontsize=9.2, fontweight="bold", color=ec, ha="center", va="center", zorder=5)
     ax2.text(cx, cy - 0.21, sn, fontsize=9.0, color="#1F2937", ha="center", va="center", zorder=5)
 
 for a, b in [(0, 1), (1, 2), (3, 4), (4, 5)]:
     x1 = coords[a][0] + bw / 2 + 0.04
     x2 = coords[b][0] - bw / 2 - 0.04
     yy = coords[a][1]
-    ax2.add_patch(FancyArrowPatch((x1, yy), (x2, yy), arrowstyle="-|>,head_length=4.5,head_width=2.8", lw=1.2, color=OI["slate"], zorder=4))
+    ax2.add_patch(FancyArrowPatch((x1, yy), (x2, yy), arrowstyle="-|>,head_length=4.5,head_width=2.8", mutation_scale=1.0, lw=1.2, color=OI["slate"], zorder=4))
 
 # Orthogonal connector from t2.south -> mid -> t3.north
 y_mid = 1.54
 x_r, y_top_b = coords[2][0], coords[2][1] - bh / 2 - 0.04
 x_l, y_bot_t = coords[3][0], coords[3][1] + bh / 2 + 0.04
 ax2.plot([x_r, x_r, x_l], [y_top_b, y_mid, y_mid], color=OI["slate"], lw=1.2, zorder=4)
-ax2.add_patch(FancyArrowPatch((x_l, y_mid), (x_l, y_bot_t), arrowstyle="-|>,head_length=4.5,head_width=2.8", lw=1.2, color=OI["slate"], zorder=4))
+ax2.add_patch(FancyArrowPatch((x_l, y_mid), (x_l, y_bot_t), arrowstyle="-|>,head_length=4.5,head_width=2.8", mutation_scale=1.0, lw=1.2, color=OI["slate"], zorder=4))
 
 qk.export_figure(
     fig, OUT, "fig2", overleaf_pdf=OVERLEAF_PDF,
