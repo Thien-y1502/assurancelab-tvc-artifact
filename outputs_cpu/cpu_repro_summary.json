@@ -1,0 +1,55 @@
+{
+  "paper": "01_Temporal_Validity_Contracts",
+  "n_cves_verified": 1815,
+  "verified_policies": {
+    "fixed-ttl-30d": {
+      "mean_exposure_due_days": 14.04022,
+      "overdue_censor_rate_pct": 41.157,
+      "overdue_count": 747
+    },
+    "periodic-poll-7d": {
+      "mean_exposure_due_days": 4.87713,
+      "overdue_censor_rate_pct": 9.0358,
+      "overdue_count": 164
+    },
+    "event-aware": {
+      "mean_exposure_due_days": 1.12727,
+      "overdue_censor_rate_pct": 0.0551,
+      "overdue_count": 1
+    }
+  },
+  "paired_event_minus_poll_days": -3.74986,
+  "paired_event_minus_ttl_days": -12.91295,
+  "paired_wins_ties_losses_vs_poll": [
+    1805,
+    7,
+    3
+  ],
+  "wilcoxon_p_ev_vs_poll": 1.2075778403364271e-299,
+  "wilcoxon_p_ev_vs_ttl": 3.739059905357389e-292,
+  "sklearn_overdue_classification": {
+    "fixed-ttl-30d": {
+      "logreg_cv5_auroc": 0.8402,
+      "logreg_cv5_brier": 0.1534,
+      "mlp_cv5_auroc": 0.8836,
+      "mlp_cv5_brier": 0.1339
+    },
+    "periodic-poll-7d": {
+      "logreg_cv5_auroc": 1.0,
+      "logreg_cv5_brier": 0.0009,
+      "mlp_cv5_auroc": 1.0,
+      "mlp_cv5_brier": 0.0005
+    }
+  },
+  "sklearn_savings_regression": {
+    "ridge_savings_ttl_vs_event_r2": 0.5596,
+    "ridge_savings_ttl_vs_event_mae_days": 4.2882,
+    "ridge_savings_poll_vs_event_r2": 0.8996,
+    "ridge_savings_poll_vs_event_mae_days": 0.3154
+  },
+  "outputs": [
+    "outputs_cpu\\tvc_kev_sklearn_repro.png",
+    "outputs_cpu\\tvc_kev_sklearn_repro.pdf"
+  ],
+  "runtime_seconds": 5.97
+}

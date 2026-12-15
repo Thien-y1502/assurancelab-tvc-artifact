@@ -4,6 +4,15 @@
 
 Reproducibility scripts, CISA KEV longitudinal benchmark data with paired bootstrap & sensitivity sweeps, and vector figure generators for two-layer temporal validity contracts.
 
+## Quick CPU Start (scikit-learn / NumPy / SciPy — No PyTorch Required)
+
+Verify the archived CISA KEV longitudinal records (`1,815` CVEs × 3 policies), recompute paired Wilcoxon signed-rank contrasts, run 5-fold cross-validated `scikit-learn` SLA breach predictors (`LogisticRegression`, `MLPClassifier`, `Ridge`), and generate summary figures in `outputs_cpu/` on any standard CPU:
+
+```bash
+pip install -r requirements_cpu.txt
+python run_sklearn_repro.py
+```
+
 ## Repository Structure
 
 - `experiments/` — Executable simulation, statistical analysis, and verification scripts along with exact CSV/JSON result tables.

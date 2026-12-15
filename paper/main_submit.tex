@@ -1,0 +1,609 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,array,multirow,tabularx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\AFFIRM}{\mathsf{AFFIRM}}
+\newcommand{\FAILURE}{\mathsf{FAILURE}}
+\newcommand{\INCOMP}{\mathsf{INCOMP}}
+\newcommand{\EXPIRED}{\mathsf{EXPIRED}}
+\newcommand{\CONFLICT}{\mathsf{CONFLICT}}
+\newcommand{\UNTESTED}{\mathsf{UNTESTED}}
+\newcommand{\ev}{\mathcal{E}}
+\newcommand{\cc}{\mathcal{C}}
+\newcommand{\st}{\mathcal{S}}
+
+\hyphenation{evi-dence de-pend-en-cy val-id-ity as-sur-ance}
+
+\begin{document}
+
+\title{Temporal Validity Contracts for Continuous Security Telemetry: Formal Semantics and Bounded Longitudinal Exposure}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Nguyen Minh Tuan}
+\IEEEauthorblockA{
+\textit{Quantum Intelligence Algorithms Laboratory }\\
+\textit{Department of Information Security,}\\
+\textit{ Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+minhtuan@ptit.edu.vn
+}
+
+\and
+
+\IEEEauthorblockN{2\textsuperscript{nd} Bui Phi Hung}
+\IEEEauthorblockA{
+\textit{Quantum Intelligence Algorithms Laboratory }\\
+\textit{Department of Information Security,}\\
+\textit{ Faculty of Information Technology,}\\
+\textit{Posts and Telecommunications Institute of Technology,}\\
+Ho Chi Minh City, 70000, Viet Nam\\
+n23dcat028@student.ptithcm.edu.vn
+}}
+
+\maketitle
+
+\begin{abstract}
+Continuous security telemetry and compliance engineering pipelines can keep an affirmative posture verdict after supporting evidence becomes obsolete, incomplete, or contradictory. Static threshold rules and fixed time-to-live (TTL) polling in security information and event management (SIEM) or orchestration workflows mix measured control failure with absent, expired, or conflicting observations, hiding operational exposure windows. A two-layer typed evidence-validity contract separates formal state semantics and censoring-aware exposure measures from telemetry collection. The engineering layer handles subject-scoped collectors, configured source-origin and integrity guards, acyclic dependency closures, and scheduled observation policies. Six explicit outcome states---Affirmative, Incomplete, Control Failure, Expired, Conflicting, and an empty-evidence Untested envelope---prevent absence or staleness from collapsing into binary approval. Evaluation spans nonpooled cohorts covering eight semantic fixtures, 400 adversarial transformations, 13 Docker business scenarios, 180 synthetic scheduling drifts, and 570 three-seed Docker longitudinal records. The typed contract matches all eight fixture states and 400 transformation labels with zero false approvals, and ties a business-aware comparator at 13/13 (versus 7/13 for order-only monitoring). On Docker drift records, event-aware observation reduces stale exposure to 0.04536~s against 0.05119~s for periodic polling and 0.12341~s for fixed TTL, while 68/180 pairs still favor polling. On 1,815 public CISA Known Exploited Vulnerabilities (KEV) remediation timelines, event-aware observation cuts statutory overdue censoring to 0.06\% (1/1,815, 21-day RMST 1.12782~days). Weekly polling leaves 9.04\% overdue (5.11130~days) and monthly TTL leaves 41.16\% overdue (15.40165~days), while weekly polling still finishes earlier on three Sunday-disclosed vulnerabilities.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Continuous security telemetry, compliance engineering, evidence validity, temporal semantics, fail-closed decisions, right censoring, dependability.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:introduction}
+Continuous security monitoring evaluates operational controls such as service health checks, backup recency, access policies, and dependency readiness over streaming telemetry rather than periodic manual audits \cite{NIST2011ISCM,NIST2020ISCM}. In automated compliance engineering, however, a dashboard or orchestration gate frequently acts on cached posture checks whose supporting records have silently aged past a credential rotation, service outage, or recovery-objective revision. A signed health message confirms producer identity at capture time without proving continuing effectiveness at decision time. Likewise, a passing microservice probe does not guarantee satisfaction of an upstream payment or inventory dependency.
+
+Two distinct obstructions limit conventional static posture checks and fixed time-to-live (TTL) SIEM or security orchestration, automation, and response (SOAR) polling. First, binary threshold rules lack defined semantics for wrong-subject records, absent dependencies, contradictory measurements, and stale timestamps \cite{Nweke2026Compliance,Lopez2026Evidence,Wen2026Contexts}. Mapping missing telemetry to a negative score misrepresents uncertainty as confirmed failure, whereas retaining prior approvals indefinitely conceals invalidity. Second, even when admissibility guards exist, observation policy governs how long an injected fault remains unreflected in the reported assurance state. Mean latency computed solely over detected events ignores right-censored drifts that remain unobserved at the monitoring horizon, while aggregate averages can hide systematic paired reversals across drift families.
+
+In production telemetry pipelines, SIEM correlation rules and SOAR playbooks routinely trigger automated quarantine, release gating, or incident tickets from cached compliance flags. When an identity provider rotates signing keys or an inventory microservice stalls between scheduled polling intervals, a stale affirmative posture verdict authorizes downstream workflows under false assumptions. Separating contract admissibility from observation scheduling exposes exactly whether an apparent compliance gap reflects a verified control failure, an expired cache entry, missing dependency telemetry, or conflicting sensor observations.
+
+To address both limitations, a dual-layer temporal validity contract separates formal semantics from telemetry collection. In the upper scientific layer, a versioned contract specifies subject-scoped admission guards, acyclic dependency closures, and right-censored exposure measures. The contract also defines a total severity order over six typed states: Affirmative, Incomplete, Control Failure, Expired, Conflicting, and an empty-evidence Untested state. In the lower engineering layer, configured source-origin, integrity, and freshness filters pair with fixed-TTL, periodic polling, and event-aware schedules. That separation keeps semantic conformance, business-outcome agreement, and time-to-invalidation distinct.
+
+Empirical validation across five nonpooled evaluation cohorts quantifies both semantic resolution and scheduling trade-offs without overclaiming enterprise deployment. On curated semantic and adversarial suites, the typed contract matches 8/8 fixture states and 400/400 transformation labels with zero false approvals. By contrast, a static crosswalk achieves 3/8 and a threshold baseline reaches 150/400 (20 false approvals). Across 13 local Docker business scenarios, the typed contract and a business-aware comparator tie at 13/13, outperforming order-only monitoring (7/13, six false approvals). Across 180 matched three-seed Docker drift instances, event-aware observation reduces cohort stale exposure by 11.4\% relative to periodic polling (0.04536~s versus 0.05119~s) and lowers censoring from 22.78\% to 7.78\%. Periodic polling still detects drift earlier in 68/180 paired instances (including 24/30 clock-drift pairs), establishing schedule-dependent trade-offs rather than universal dominance.
+
+Four main elements structure the remainder of the paper. First, Section~\ref{sec:formulation}, Figure~\ref{fig:architecture}, and Table~\ref{tab:symbols_states} construct a dual-layer typed evidence-validity architecture. The architecture separates subject-scoped admission guards, six-state conservative composition, and dependency closures from telemetry collectors and schedulers. Second, Section~\ref{sec:obligations} establishes conditional formal properties covering hidden-world indistinguishability, conjunctive acceptance over applicable obligations, non-survival under support removal, and nonpersistence across expiry (Propositions~\ref{prop:indistinguishable}--\ref{prop:expiry}, Algorithm~\ref{alg:evaluate}). Third, Section~\ref{sec:temporal} derives censoring-aware temporal exposure and survival measures alongside a comparative delay non-dominance lemma (Lemma~\ref{lem:delay}, Figure~\ref{fig:timeline}). That lemma explains how an observation policy can lower cohort mean exposure while losing individual paired trials. Fourth, Section~\ref{sec:results}, Tables~\ref{tab:p1_outcomes}--\ref{tab:kev}, and Figures~\ref{fig:conformance}--\ref{fig:kev} report nonpooled empirical evaluation while retaining parity baselines and unfavorable paired outcomes. Those cohorts span semantic fixtures, 400 adversarial perturbations, 13 Docker business scenarios, 180 synthetic drifts, 570 three-seed Docker longitudinal records, and 1,815 public CISA KEV vulnerability-window traces.
+
+\section{Related Work and Positioning}\label{sec:related}
+\subsection{Continuous Telemetry and Evidence-Centric Assurance}
+Operational security standards such as NIST SP~800-137 and SP~800-137A define continuous monitoring and ongoing program assessment \cite{NIST2011ISCM,NIST2020ISCM}. Recent research formalizes automated compliance pipelines linking regulatory clauses, runtime origin records, versioned evidence baselines, and explicit missing-evidence findings \cite{Nweke2026Compliance,Lopez2026Evidence,Wen2026Contexts}. Runtime cryptographic assurance frameworks similarly separate evidence admission, conformance checks, and fail-closed policy verdicts \cite{Campbell2026Verdicts}, while layered verification frameworks trace requirement satisfaction across hardware boundaries \cite{WenSharma2026Trust}. Because these studies already establish typed traceability, explicit missingness, and change-triggered reassessment, fail-closed and freshness-aware compliance semantics are treated here as established foundations rather than newly invented models.
+
+Assurance practice also depends on human interpretation beyond automated rule matching. Studies on human-guided control recommendations \cite{Tasew2026Auditing}, practitioner confidence in assurance cases \cite{Diemert2025Confidence}, automated pattern construction \cite{Odu2025Case}, and multidimensional reliability scoring \cite{Ali2025Reliability} demonstrate that rule conformance cannot replace assessor judgment. Evolving assurance-case maintenance \cite{Murphy2026SPL}, human-centered continuous IoT auditing \cite{Briliyant2026IoT}, and railway safety--cybersecurity co-assurance \cite{Benghename2026Rail} reinforce the distinction between local evidence validity and enterprise-wide certification.
+
+\subsection{Temporal Trust, Provenance, and Scheduling Policies}
+Temporal validity becomes critical once telemetry arrives asynchronously under system drift. Context-aware zero-trust frameworks adapt verification thresholds dynamically \cite{Krishnan2026Trust,Mao2025Zero}, while Zhang et al. \cite{Zhang2026Runtime} compare periodic and event-triggered integrity attestation for edge infrastructure recovery. Audit-trail research reconstructs and compresses attack graphs from multi-source logs \cite{Song2025Multisource,Suarez2025Attack,Cui2026MGDA,An2026CSC,Chen2026Motif} or secures multi-domain attribution \cite{SDN2025Provenance}. Those lines target attack reconstruction or device attestation rather than satisfaction of a subject-scoped business and dependency contract. Cryptographic origin tracking alone does not verify that a producer remains uncompromised or that an upstream dependency holds.
+
+Outside cybersecurity, adaptive scheduling, slot-based replacement, and request-stream perturbations govern operational stability in web crawling \cite{TuanMeesad2025Scheduling}, online paging smoothness \cite{TuanVanSon2025Paging}, and swarm-assisted detection scheduling \cite{VanTuan2025Detection}. Analogous methodological trade-offs arise across smoothing-aware heterogeneous cache replacement \cite{slotguard26}, support-adaptive perturbed summary exchange under heterogeneous models \cite{fedpuc26}, and controlled failure-boundary characterization when rigid priors mismatch underlying dynamics \cite{waveprior26}. Although those scheduling and representation studies share the structural tension between update frequency and stability, those works serve as methodological boundary references rather than cybersecurity comparators. Temporal exposure here is evaluated strictly against local fixed-TTL and periodic polling baselines.
+
+\subsection{Closest-Work Positioning Matrix}
+As summarized in Table~\ref{tab:closest}, existing studies address clause-to-evidence traceability, versioned reassessment, cryptographic verdict appraisal, or edge attestation schedules individually. The proposed contract instead integrates subject-scoped admission, six-state conservative aggregation, business-oracle gates, and right-censored longitudinal exposure within one formal specification.
+
+\begin{table*}[ht!]
+\caption{Closest-work positioning across core technical mechanisms, primary endpoints, and relationship to the evaluated contract.}
+\label{tab:closest}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+Published Study & Core Technical Mechanism & Principal Endpoint & Relationship to Evaluated Contract\\
+\midrule
+Nweke and Yeng \cite{Nweke2026Compliance} & Windowed completeness and clause-to-control traceability & Assessor packages and missingness gaps & Collides on missingness and provenance; differs in contract granularity and temporal exposure\\
+Lopez-Flores and Mu\~noz \cite{Lopez2026Evidence} & Versioned baselines and typed obligation graph & Bounded certification reassessment & Collides on change-triggered maintenance; lacks paired survival and RMST analysis\\
+Campbell \cite{Campbell2026Verdicts} & Provenance-closed runtime cryptographic appraisal & Reconstructable bounded verdicts & Collides on fail-closed admission; targets SHA/AES conformance rather than business gates\\
+Wen and Sharma \cite{WenSharma2026Trust} & Layered hardware verification traceability & Quantitative hardware assurance score & Conceptual overlap in obligation composition; different system boundary\\
+Zhang et al. \cite{Zhang2026Runtime} & Periodic and event-triggered edge attestation & Integrity detection and self-healing & Close scheduling family; different telemetry signals, hardware, and endpoint\\
+Evaluated Contract & Subject-scoped six-state guards and observation policies & State conformance and censored stale exposure & Bounded evaluation combining typed business gates with paired longitudinal schedules\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Dual-Layer Problem Formulation and Observation Contract}\label{sec:formulation}
+\subsection{Two-Layer Architecture and Information Boundary}
+To separate mathematical validity semantics from telemetry plumbing, the contract architecture is partitioned across an explicit information boundary, as shown in Figure~\ref{fig:architecture}. In the lower engineering layer, distributed monitors emit an evidence multiset $E = \{e_1, \dots, e_n\}$ across services. Each record $e$ may carry an assertion identifier $a(e)$, scalar or Boolean value $v(e)$, and target subject $s(e)$. Each record also records an observation timestamp $t_o(e)$, expiration timestamp $t_x(e)$, source identifier $p(e)$, and integrity metadata $h(e)$.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.98\textwidth]{fig1.pdf}
+\caption{Dual-layer temporal validity contract workflow and nonpooled exposure outcomes. (a) Streaming telemetry freshness $\mathcal{V}(e)=[t_o,t_x]$ versus latent control state $W_t$ after drift $T_d$, illustrating stale exposure windows under Event-Aware ($T_{\mathrm{evt}}$), Periodic Polling ($T_{\mathrm{poll}}$), and Fixed TTL ($t_x$) policies. (b) Three-stage contract process covering subject slicing ($E_s$) with acyclic dependency closure $\operatorname{Dep}_C(r)$, configured admission and freshness guards $\alpha_C(e,t)$ across the hidden-state information boundary, and fail-closed six-state $\max_{\prec}$ aggregation with exposure measure $\overline{X}_\pi^{\mathrm{exp}}$. (c) Nonpooled empirical contrast across 1,815 public CISA KEV timelines (overdue censoring: 41.16\% Fixed TTL, 9.04\% Weekly Polling, 0.06\% Event-Aware) and 180 matched three-seed Docker drift records (stale exposure: 0.12341~s, 0.05119~s, and 0.04536~s), retaining paired polling reversals (68/180 Docker, 3/1,815 KEV).}
+\label{fig:architecture}
+\end{figure*}
+
+In the upper scientific layer, each service $s \in \mathcal{I}$ operates under a versioned contract $C_s$ specifying a finite mandatory obligation set $\mathcal{R}_s = \{r_1, \dots, r_m\}$ and optional requirements. Given caller-supplied evaluation time $t$, the contract first slices $E_s = \{e \in E : s(e) = s\}$ so unrelated services neither satisfy nor invalidate obligations for $s$. Record admissibility is governed by configured guards in Equation~\eqref{eq:admission}:
+\begin{equation}\label{eq:admission}
+\begin{aligned}
+\alpha_C(e,t) ={}& \mathbf{1}\{s(e)=s\}\,\mathbf{1}\{p(e)\text{ admitted}\}\\
+&\cdot \mathbf{1}\{h(e)\text{ accepted}\}\,\mathbf{1}\{t \in \mathcal{V}(e)\},
+\end{aligned}
+\end{equation}
+where $\mathcal{V}(e)$ denotes the configured validity interval $[t_o(e), t_x(e)]$. Each indicator in Equation~\eqref{eq:admission} activates only when the corresponding guard is configured; leaving an integrity check disabled does not certify cryptographic authenticity.
+
+The information boundary strictly separates submitted records $E$, contract $C_s$, configured trust material, and caller clock $t$ from hidden world state $W_t$, producer honesty, and future drift. For registered reference outcome $Y_i$ and reported verdict $A_i$ across $N$ evaluated scenarios, finite-cohort false assurance is defined in Equation~\eqref{eq:falseassurance}:
+\begin{equation}\label{eq:falseassurance}
+\widehat{\mathrm{FA}}_N = \frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\{A_i = \AFFIRM,\; Y_i \neq \AFFIRM\},
+\end{equation}
+which divides by all $N$ scenarios rather than only negative reference cases. That denominator separates overall false-approval exposure from conditional false-positive rates and from multiclass state agreement $N^{-1}\sum_i \mathbf{1}\{A_i = Y_i\}$.
+
+\subsection{Six-State Validity Lattice and Conservative Composition}
+To prevent missingness, staleness, and contradiction from collapsing into a binary judgment, the contract defines five nonempty decision states $\st = \{\AFFIRM, \INCOMP, \FAILURE, \EXPIRED, \CONFLICT\}$. A reserved $\UNTESTED$ state is returned solely when the subject-scoped evidence envelope $E_s$ is empty. Nonempty requirement states are totally ordered by conservative reporting priority in Equation~\eqref{eq:order}:
+\begin{equation}\label{eq:order}
+\begin{aligned}
+\AFFIRM \prec \INCOMP &\prec \FAILURE\\
+&\prec \EXPIRED \prec \CONFLICT.
+\end{aligned}
+\end{equation}
+For any nonempty vector of evaluated component states $(z_1, \dots, z_m) \in \st^m$, conservative aggregation selects the supremum under Equation~\eqref{eq:order}, as written in Equation~\eqref{eq:composition}:
+\begin{equation}\label{eq:composition}
+\mathsf{Agg}(z_1, \dots, z_m) = \max_{\prec}\{z_1, \dots, z_m\}.
+\end{equation}
+The ordering in Equation~\eqref{eq:order} acts as a deterministic tie-breaker when multiple faults coexist rather than a quantitative ranking of physical risk severity. A complete symbol-to-system mapping and one-to-one state taxonomy linking formal variables to telemetry realizations appear in Table~\ref{tab:symbols_states}.
+
+\begin{table*}[ht!]
+\caption{Symbol-to-system mapping and six-state typed validity taxonomy across scientific and engineering layers.}
+\label{tab:symbols_states}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Symbol / State & Mathematical Role & Engineering / Telemetry Realization & Observation Boundary\\
+\midrule
+$C_s, \mathcal{R}_s$ & Service contract and mandatory obligations & Versioned policy schema for service $s$ & Fixed prior to evaluation\\
+$E, E_s$ & Submitted multiset; subject slice $\{e:s(e)=s\}$ & Collected telemetry $(a, v, s, t_o, t_x, p, h)$ & Unrelated $s(e)\neq s$ filtered\\
+$\alpha_C(e,t), \mathcal{V}(e)$ & Configured admission predicate and freshness window & Subject, source, integrity, and TTL guards & Disabled guard $\neq$ crypto proof\\
+$A(C,E,t), R(C,E,t)$ & Reported verdict and full reason multiset & Output of Algorithm~\ref{alg:evaluate} & Abstract contract specification\\
+$T_d, T_\pi, L_\pi$ & Injected drift, first reflecting verdict, latent delay & Fault injection and policy reflection clocks & Runner signals for 5 drift types\\
+$H, X_\pi, \delta_\pi$ & Analysis horizon ($0.7$~s), $\min\{L_\pi, H-T_d\}$, flag & Truncated exposure and right-censoring bit & Fixed $H$ determines censoring\\
+$\widehat{S}_\pi(u), \widehat{\mu}_\pi(\tau)$ & Kaplan--Meier survival and $\tau$-RMST ($0.7$~s) & Descriptive cohort survival summaries & TTL risk set ends at $0.29161$~s\\
+\midrule
+Affirmative ($\AFFIRM$) & Least lattice element in Equation~\eqref{eq:order} & All guards satisfied and predicates true & Grants operational approval\\
+Incomplete ($\INCOMP$) & Missing support or unavailable oracle & Absent dependency, rejected integrity, exception & Withholds approval\\
+Control Failure ($\FAILURE$) & Admitted false predicate or business oracle & Measured SLA or business-gate violation & Withholds approval\\
+Expired ($\EXPIRED$) & Admitted record outside $\mathcal{V}(e)$ ($t > t_x$) & Stale control or dependency observation & Withholds approval\\
+Conflicting ($\CONFLICT$) & Mutually inconsistent values for assertion & Disagreeing records retained for audit & Withholds approval\\
+Untested ($\UNTESTED$) & Empty scoped envelope ($E_s = \varnothing$) & Zero usable records for target subject $s$ & No assessment issued\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Evidence Obligations, Dependency Closure, and Formal Properties}\label{sec:obligations}
+\subsection{Contextual Validity, Dependency Closure, and Reason Preservation}
+Evidence validity is a ternary relation among a telemetry record, an obligation in $C_s$, and evaluation instant $t$, rather than an intrinsic property of stored bytes. For mandatory obligation $r_j$, candidate selection $S_j(C_s, E, t) \subseteq E_s$ precedes three logical checks summarized analytically by Equation~\eqref{eq:threeguards}:
+\begin{equation}\label{eq:threeguards}
+\mathcal{V}_j(C_s, E, t) = \bigl(c_j(C_s, E, t),\; a_j(C_s, E, t),\; q_j(C_s, E, t)\bigr),
+\end{equation}
+where $c_j$, $a_j$, and $q_j$ denote completeness, admission admissibility, and comparator satisfaction. Separating these terms prevents category errors: a rejected signature indicates an admission failure rather than a proved control outage, whereas missing telemetry leaves $q_j$ unevaluated rather than false.
+
+When services depend on upstream payment, inventory, or backup pipelines, the contract models mandatory links via a finite directed obligation graph $G_C = (V_C, A_C)$. Letting $\operatorname{Dep}_C(r)$ denote the acyclic mandatory ancestor closure of $r$, conjunctive acceptance requires Equation~\eqref{eq:dependencyclosure}:
+\begin{equation}\label{eq:dependencyclosure}
+\operatorname{Accept}_C(r, t) = \bigwedge_{v \in \{r\} \cup \operatorname{Dep}_C(r)} \mathbf{1}\{g_v(C, E_v, t) = \AFFIRM\},
+\end{equation}
+where $g_v$ is the typed requirement evaluator. Aggregate evaluation via $\mathsf{Agg}$ reports only the highest-priority state under Equation~\eqref{eq:order}. Concurrent faults, such as an expired backup alongside a failed payment gate, therefore require the reason-preserving output pair in Equation~\eqref{eq:reasonoutput}:
+\begin{equation}\label{eq:reasonoutput}
+\mathcal{D}(C, E, t) = \bigl(\mathsf{Agg}(R(C, E, t)),\; R(C, E, t)\bigr),
+\end{equation}
+where $R(C, E, t)$ preserves every requirement verdict and reason code.
+
+No deterministic contract evaluator can overcome observational indistinguishability when hidden system states produce identical admitted records, as formalized in Proposition~\ref{prop:indistinguishable}.
+
+\begin{proposition}[Indistinguishable systems cannot be separated]\label{prop:indistinguishable}
+Let two unobserved world states $W_0$ and $W_1$ yield distinct reference business outcomes, $Y(W_0) \neq Y(W_1)$, while supplying identical admitted contract observations $O_C(W_0, t) = O_C(W_1, t)$. No deterministic evaluator of the form $f(C, O_C(W, t))$ can identify both reference outcomes correctly from those observations alone.
+\end{proposition}
+\begin{IEEEproof}
+Because $C$ and $O_C(W, t)$ coincide across $W_0$ and $W_1$, determinism forces $f(C, O_C(W_0, t)) = f(C, O_C(W_1, t))$. Since $Y(W_0) \neq Y(W_1)$, the single shared output cannot equal both reference outcomes, leaving at least one world state misclassified on the available observations.
+\end{IEEEproof}
+
+\subsection{Requirement Evaluation and Conditional Correctness}
+Algorithm~\ref{alg:evaluate} specifies the observable evaluation contract combining subject slicing, configured guard evaluation, strict business gates, and $\max_{\prec}$ aggregation.
+
+\begin{algorithm}[ht!]
+\caption{Typed, subject-scoped evidence-validity evaluation}\label{alg:evaluate}
+\begin{algorithmic}[1]
+\Require Contract $C_s$; evidence multiset $E$; evaluation time $t$; configured guards
+\Ensure Typed state and requirement-level reason set
+\State $E_s \gets \{e \in E : s(e) = s\}$
+\If{$E_s = \varnothing$}
+  \State \Return $(\UNTESTED, \text{empty scoped evidence})$
+\EndIf
+\State $Z \gets [\,]$, $R \gets [\,]$
+\For{each mandatory assertion, dependency, or objective $r_j \in \mathcal{R}_s$}
+  \State Select scoped candidates $E_j \subseteq E_s$
+  \State Check provenance, integrity, freshness, and consistency via Equation~\eqref{eq:admission}
+  \State $z_j \gets g_j(C_s, E_j, t)$
+  \State Append $z_j$ to $Z$ and reason record to $R$
+\EndFor
+\For{each enabled strict business gate $b_k$}
+  \State $z_k \gets \mathsf{BusinessGate}(b_k, t)$
+  \State Append $z_k$ to $Z$ and reason record to $R$
+\EndFor
+\State \Return $(\max_{\prec} Z, R)$ via Equations~\eqref{eq:order}--\eqref{eq:composition}
+\end{algorithmic}
+\end{algorithm}
+
+Under Algorithm~\ref{alg:evaluate}, conditional acceptance and invalidation properties follow cleanly over the applicable obligation set defined in Definition~\ref{def:applicable}.
+
+\begin{definition}[Applicable obligation set]\label{def:applicable}
+For fixed $(C_s, E, t)$, let $\mathcal{R}^*_{s,t}$ denote all mandatory assertions, acyclic dependencies, objective comparators, and enabled strict business gates determining approval for service $s$ at instant $t$. A requirement $r_j \in \mathcal{R}^*_{s,t}$ is admissibly satisfied if $g_j(C_s, E_j, t) = \AFFIRM$ under all configured guards.
+\end{definition}
+
+\begin{proposition}[Conjunctive acceptance]\label{prop:accept}
+Suppose $E_s \neq \varnothing$, $\mathcal{R}^*_{s,t}$ is finite and nonempty, and aggregation follows Equation~\eqref{eq:composition} over exactly the requirement states in $\mathcal{R}^*_{s,t}$. Then Equation~\eqref{eq:iff} holds:
+\begin{equation}\label{eq:iff}
+\begin{aligned}
+A(C_s, E, t) = \AFFIRM \quad &\Longleftrightarrow\\
+&\bigwedge_{r_j \in \mathcal{R}^*_{s,t}} \bigl[g_j(C_s, E_j, t) = \AFFIRM\bigr].
+\end{aligned}
+\end{equation}
+Any applicable obligation returning a state distinct from $\AFFIRM$ prevents affirmative approval.
+\end{proposition}
+\begin{IEEEproof}
+If every $r_j \in \mathcal{R}^*_{s,t}$ yields $\AFFIRM$, the nonempty state list contains only the minimum element of Equation~\eqref{eq:order}, so $\max_{\prec}$ equals $\AFFIRM$. Conversely, if any component yields $\INCOMP$, $\FAILURE$, $\EXPIRED$, or $\CONFLICT$, then $\max_{\prec}$ strictly exceeds $\AFFIRM$ in Equation~\eqref{eq:order}. Since $E_s \neq \varnothing$, the $\UNTESTED$ branch in Algorithm~\ref{alg:evaluate} is bypassed, proving both directions of Equation~\eqref{eq:iff}.
+\end{IEEEproof}
+
+\begin{proposition}[Non-survival under support removal]\label{prop:removal}
+Fix a nonempty contract $C_s$ and scoped record set $E_s$. If a mandatory obligation $r_j \in \mathcal{R}^*_{s,t}$ lacks an alternative qualifying record and removing all support for $r_j$ causes $g_j$ to return $\INCOMP$, then the post-removal contract state cannot be $\AFFIRM$.
+\end{proposition}
+\begin{IEEEproof}
+By assumption, the post-removal component state is $\INCOMP \succ \AFFIRM$, so Equation~\eqref{eq:composition} prevents an $\AFFIRM$ maximum if any record remains in $E_s$. If removing support leaves $E_s = \varnothing$, Algorithm~\ref{alg:evaluate} returns $\UNTESTED$, which is likewise non-affirmative.
+\end{IEEEproof}
+
+Note that adding records is not globally monotone: removing a redundant healthy record can preserve $\AFFIRM$, whereas adding a disagreeing record flips the state to $\CONFLICT$. For fixed evidence across advancing time, Proposition~\ref{prop:expiry} bounds persistence.
+
+\begin{proposition}[Nonpersistence across expiry]\label{prop:expiry}
+Fix $C_s$ and an unchanged finite multiset $E_s$. Suppose a mandatory obligation $r_j \in \mathcal{R}^*_{s,t}$ relies solely on a record whose validity interval $\mathcal{V}(e)$ ends at $u$, and the configured freshness guard returns a non-affirmative state for all $t > u$. Then $A(C_s, E, t) \neq \AFFIRM$ for every $t > u$, regardless of the states of other obligations.
+\end{proposition}
+\begin{IEEEproof}
+For every $t > u$, $t \notin \mathcal{V}(e)$ forces $g_j(C_s, E_j, t) \neq \AFFIRM$ under Equation~\eqref{eq:admission}. Applying Proposition~\ref{prop:accept} excludes aggregate $\AFFIRM$ for all $t > u$ while $E_s$ remains unchanged.
+\end{IEEEproof}
+
+From an implementation complexity perspective, evaluating $m$ obligations over $n$ submitted records requires $O(mn)$ work under naive linear scanning. Indexing by subject and assertion key reduces selection to an $O(n)$ pass plus hash lookups in Equation~\eqref{eq:evalcomplexity}:
+\begin{equation}\label{eq:evalcomplexity}
+T_{\mathrm{eval}} = O\!\left(n + m + \sum_{j=1}^{m} k_j\right) + T_{\mathrm{guards}} + T_{\mathrm{oracle}},
+\end{equation}
+where $k_j$ counts candidate records for obligation $r_j$. Here, $T_{\mathrm{guards}}$ covers source-origin and integrity verification, and $T_{\mathrm{oracle}}$ captures remote business-gate latency. Under streaming telemetry updates, a reverse dependency map identifies obligations affected by assertion $a$ via Equation~\eqref{eq:affected}:
+\begin{equation}\label{eq:affected}
+\mathcal{R}_{\mathrm{affected}}(a) = \{r \in \mathcal{R}_s : a \in \operatorname{Dep}_C(r)\},
+\end{equation}
+where safe incremental caching must additionally track expiration instants $t_x(e)$, revocation events, and conflict resolution rather than caching scalar values alone.
+
+\section{Temporal Observation Policy, Censoring, and Exposure Analysis}\label{sec:temporal}
+\subsection{Observation Schedules and Six-Phase Stale Exposure}
+When an operational fault or credential rotation occurs at injected drift time $T_d$, an affirmative verdict issued prior to $T_d$ remains stale until the first policy-$\pi$ decision at time $T_\pi \ge T_d$ reflects invalidity. Latent detection delay is $L_\pi = T_\pi - T_d \ge 0$. Under a zero-anchored periodic polling grid of step $h > 0$, Equation~\eqref{eq:poll} gives exact grid latency:
+\begin{equation}\label{eq:poll}
+T_{\mathrm{poll}} = h\left\lceil\frac{T_d}{h}\right\rceil, \qquad L_{\mathrm{poll}} = T_{\mathrm{poll}} - T_d \in [0, h).
+\end{equation}
+For event-aware monitoring with notification plus probe delay $L_{\mathrm{event}} = \lambda(T_d, \omega)$, event-driven invalidation precedes periodic polling if and only if Equation~\eqref{eq:eventcompare} holds:
+\begin{equation}\label{eq:eventcompare}
+\lambda(T_d, \omega) < h\left\lceil\frac{T_d}{h}\right\rceil - T_d.
+\end{equation}
+Consequently, whenever drift occurs immediately before a scheduled poll tick, polling can reflect invalidity earlier than a delayed event notification. Six distinct temporal phases and the observed six-step contract trajectory are illustrated in Figure~\ref{fig:timeline}.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig2.pdf}
+\caption{Six-phase stale-assurance exposure timeline and observed temporal contract trace. (a) Comparison of Fixed TTL, Periodic Polling (grid $h$), and Event-Aware Observation after injected drift at $T_d$, illustrating shaded stale exposure windows and why a poll shortly after $T_d$ can precede a delayed event notification. (b) Six-step observed local trace from the longitudinal drift benchmark covering Affirmative, Expired, Incomplete, Conflicting, Control Failure, and Untested envelopes; arrows denote fixture evaluation order rather than Markov state transitions.}
+\label{fig:timeline}
+\end{figure*}
+
+\subsection{Right Censoring, Kaplan--Meier, and Comparative Delay}
+Across a finite follow-up horizon $H$, each drift injection leaves remaining observation window $C = H - T_d > 0$. The recorded time-to-event or censoring pair is given by Equation~\eqref{eq:censor}:
+\begin{equation}\label{eq:censor}
+X_\pi = \min\{L_\pi, C\}, \qquad \delta_\pi = \mathbf{1}\{L_\pi \le C\}.
+\end{equation}
+Uncensored latency averages condition on $\delta_\pi = 1$ and therefore omit unresolved detections. To preserve censored cases explicitly, let $S_\pi(u) = \Pr(L_\pi > u)$. At observed detection times $u_k$ with $d_k$ detections among $n_k$ at risk, the Kaplan--Meier estimator \cite{Kaplan1958} and $\tau$-restricted mean time to detection (RMST) follow Equations~\eqref{eq:km}--\eqref{eq:rmst}:
+\begin{align}
+\widehat{S}_\pi(u) &= \prod_{u_k \le u}\left(1 - \frac{d_k}{n_k}\right), \label{eq:km}\\
+\widehat{\mu}_\pi(\tau) &= \int_0^\tau \widehat{S}_\pi(u)\,du. \label{eq:rmst}
+\end{align}
+Without invoking independent-censoring assumptions, finite-cohort matched stale exposure directly averages horizon-truncated durations across all $N$ instances via Equation~\eqref{eq:exposure}:
+\begin{equation}\label{eq:exposure}
+\overline{X}^{\mathrm{exp}}_\pi = \frac{1}{N}\sum_{i=1}^{N}\min\{L_{i,\pi}, H - T_{d,i}\}.
+\end{equation}
+Lemma~\ref{lem:delay} establishes why lower average exposure in Equation~\eqref{eq:exposure} never implies uniform pairwise dominance.
+
+\begin{lemma}[Comparative delay without universal dominance]\label{lem:delay}
+For any drift time $T_d$ and two policies $\pi_1, \pi_2$ with well-defined first reflection times, $T_{\pi_1} < T_{\pi_2}$ implies smaller uncensored delay $L_{\pi_1} < L_{\pi_2}$. Across a finite horizon cohort, however, $\overline{X}^{\mathrm{exp}}_{\pi_1} < \overline{X}^{\mathrm{exp}}_{\pi_2}$ can hold even when $X_{i,\pi_1} > X_{i,\pi_2}$ occurs on a substantial subset of matched instances.
+\end{lemma}
+\begin{IEEEproof}
+Subtracting common $T_d$ yields the first claim. Because $\min\{L_{i,\pi}, H - T_{d,i}\}$ is nondecreasing and bounded in $[0, H - T_{d,i}]$, a negative sample mean of paired differences allows positive terms; two pairs with exposure differences $-2$ and $+1$ produce mean $-0.5 < 0$ while the second pair favors $\pi_2$.
+\end{IEEEproof}
+
+\subsection{Exploratory Hazard Diagnostics and Paired Estimands}
+An exploratory Cox proportional-hazards model \cite{Cox1972} relates detection rate to policy indicator vector $x$ via Equation~\eqref{eq:cox}:
+\begin{equation}\label{eq:cox}
+\lambda(u \mid x) = \lambda_0(u)\exp(\beta^{\mathsf{T}}x),
+\end{equation}
+evaluated strictly as an ancillary diagnostic alongside Schoenfeld residual correlations. Under uniform continuous drift phase relative to poll interval $h$ and constant event delay $d \ge 0$, the analytical event-precedence probability satisfies Equation~\eqref{eq:phaseprob}:
+\begin{equation}\label{eq:phaseprob}
+\Pr(L_{\mathrm{event}} < L_{\mathrm{poll}}) = \max\!\left\{0, 1 - \frac{d}{h}\right\}.
+\end{equation}
+On discrete Monday-anchored weekly calendars ($h=7$~days), weekday polling lags satisfy $L_{\mathrm{poll}} \in \{1,\dots,7\}$~days. Under Equation~\eqref{eq:phaseprob}, event-aware monitoring ($1$--$2$~days) finishes strictly earlier on nearly all non-Sunday disclosures while trailing Monday polls specifically on Sunday disclosures carrying multi-day triage delay.
+Although Tonelli's theorem links expected truncated time to survival integration for a fixed censoring constant $c$ in Equation~\eqref{eq:integralidentity},
+\begin{equation}\label{eq:integralidentity}
+\mathbb{E}[\min(L, c)] = \int_0^c \Pr(L > u)\,du,
+\end{equation}
+empirical RMST $\widehat{\mu}_\pi(\tau)$ and cohort exposure $\overline{X}^{\mathrm{exp}}_\pi$ diverge under variable $H - T_{d,i}$ and Kaplan--Meier risk-set weights. Consequently, matched paired exposure differences across aligned (seed, replicate, drift) triplets provide the primary nonparametric contrast in Equation~\eqref{eq:paired}:
+\begin{equation}\label{eq:paired}
+\overline{D} = \frac{1}{N}\sum_{i=1}^{N}\bigl(X_{i,\mathrm{event}} - X_{i,\mathrm{poll}}\bigr),
+\end{equation}
+where negative values denote shorter stale exposure under event-aware observation and positive values expose periodic-polling reversals.
+
+\section{Experimental Design and Evaluation Cohorts}\label{sec:design}
+\subsection{Nonpooled Cohorts and Baseline Comparators}
+To isolate semantic conformance, business-gate composition, and temporal scheduling without pooling distinct statistical populations, six evaluation cohorts are analyzed separately. The semantic fixtures ($n=8$) cover curated scenarios S0--S7 spanning nominal operation, control and business-oracle failures, expiry, missing dependency, and contradictory health records. That suite compares the typed contract against manual checklist, static crosswalk, risk score, and rule-matching baselines. The adversarial perturbation matrix ($N=400$) applies five deterministic perturbations (\texttt{stale-all}, \texttt{conflict-latest-true}, \texttt{missing-rto}, \texttt{missing-capacity}, \texttt{stale-rpo}) to 80 base scenarios (80 rows per mode). Evaluation compares typed state matching against a threshold baseline. The Docker business suite ($N=13$) includes seven single-service scenarios (backup stale, capacity drop, integrity corruption, nominal, payment outage, privileged drift, and restore delay). The suite also covers six multi-topology Compose scenarios (dependency latency, inventory latency, inventory outage, nominal, payment outage, and payment tamper). Each scenario compares the typed contract, a business-aware threshold comparator (parity test), and order-only monitoring. The synthetic temporal scheduler ($N=180$ drifts, $30$ controls) evaluates six drift families (backup, clock, configuration, dependency, deployment, identity) with 30 replicates each over a 180-minute synthetic horizon. The scheduler compares fixed TTL (60~min), periodic polling (15~min), and event-aware observation (1~min delay for five families, 2~min for clock drift). The Docker longitudinal cohorts cover a first-seed run ($N=60$ drifts + $10$ controls) and a three-seed run ($N=180$ matched triplets, $540$ policy rows + $30$ controls). Both runs exercise a multi-container HTTP dependency topology (\texttt{payment}, \texttt{inventory}, \texttt{gateway}, \texttt{dynamic-runner}) over compressed horizon $H = 0.7$~s across seeds 20261033, 20261034, and 20261035. Finally, the public CISA KEV patch-window drift traces ($N=1{,}815$ CVEs, catalog release 2026.12.07) evaluate real statutory remediation windows $W_i = \mathrm{dueDate}_i - \mathrm{dateAdded}_i$ and disclosure weekdays, kept strictly nonpooled from local Docker cohorts. Those traces compare monthly day-1 Fixed TTL, Monday-anchored weekly Periodic Polling, and Event-Aware ingestion ($1.0$~day base delay, $2.0$~days when forensic triage, multi-CWE review, or weekend batching applies).
+
+\subsection{Statistical Units, Endpoints, and Reproducibility Boundaries}
+For semantic and Docker business cohorts, the scenario is the evaluation unit; two-sided 95\% Wilson score intervals \cite{Wilson1927} summarize finite proportions descriptively without implying random organizational sampling. For longitudinal Docker evaluation, the matched (seed, replicate, drift) triplet ($N=180$) is the pairing unit, while all three seeds share one generator topology. Row-bootstrap 95\% intervals (300 resamples) on RMST quantify within-generator variation rather than independent-site uncertainty. Uncensored delay means, all-cohort horizon-truncated exposures, right-censoring fractions, and paired sign counts (event shorter, poll shorter, tie) are reported separately so censored delays are never imputed as zero.
+
+\section{Empirical Results and Trade-Off Analysis}\label{sec:results}
+\subsection{Semantic Conformance, Adversarial Perturbations, and Docker Business Outcomes}
+Semantic fixture agreement, adversarial perturbation resilience, and Docker business-outcome performance are summarized jointly in Figure~\ref{fig:conformance}, while Table~\ref{tab:p1_outcomes} pairs finite strict-composition guard outcomes with the 13 Docker business scenarios.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig3.pdf}
+\caption{Semantic, adversarial, and Docker business-outcome conformance without pooled denominators. (a) Eight semantic fixtures ($n=8$): the typed contract matches all eight reference states with zero false approvals, whereas static crosswalk ($3/8$) and checklist, risk-score, and rule-matching comparators ($2/8$) emit five false approvals each. (b) Adversarial matrix ($N=400$, five modes $\times$ 80): the typed contract matches $400/400$ versus $150/400$ for the threshold baseline ($20$ false approvals across expiry and conflict modes). (c) Thirteen Docker business scenarios ($7$ single-service, $6$ multi-service): typed and business-aware comparators tie at $13/13$ ($0/13$ false approvals), outperforming order-only monitoring ($7/13$, $6/13$ false approvals).}
+\label{fig:conformance}
+\end{figure*}
+
+In Figure~\ref{fig:conformance}(a), the typed contract achieves 8/8 state agreement (0 false approvals). Static crosswalk achieves 3/8 (S0, S1, S6), whereas manual checklist, risk score, and rule matching achieve 2/8 each (5 false approvals each, $\widehat{\mathrm{FA}}_8 = 0.625$). Simple comparators fail specifically when business failures, expired support, or conflicting records coexist with nominal control metrics. Across the 400 adversarial perturbations in Figure~\ref{fig:conformance}(b), typed conformance remains 400/400 (80/80 across every mode, 0 false approvals). By contrast, the threshold baseline reaches 150/400 (0.375) with 20 false approvals (5/80 in \texttt{stale-all}, 10/80 in \texttt{conflict-latest-true}, and 5/80 in \texttt{stale-rpo}). On \texttt{missing-rto} and \texttt{missing-capacity}, threshold agreement reaches 75/80 solely because those cases already fail an active business predicate.
+
+\begin{table*}[ht!]
+\caption{Finite strict-composition guards and local Docker business-outcome agreement ($N=13$ scenarios; zero pooled denominators).}
+\label{tab:p1_outcomes}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\multicolumn{2}{c}{Strict-Composition Guard (Specification Benchmark)} & \multicolumn{4}{c}{Docker Business Scenarios (Single: 7, Multi: 6, Pooled: 13)}\\
+\cmidrule(r){1-2} \cmidrule(l){3-6}
+Configured Contract Condition & Contract Verdict & Comparator & Single ($n=7$) & Multi ($n=6$) & Total ($N=13$) / False Approvals\\
+\midrule
+All controls, dependencies, and oracle satisfied & Affirmative & Typed Contract & 7/7 (100\%) & 6/6 (100\%) & 13/13 (100\%) / 0/13\\
+Business oracle unavailable or exception raised & Incomplete & Business-Aware & 7/7 (100\%) & 6/6 (100\%) & 13/13 (100\%) / 0/13\\
+Business oracle or required dependency false & Control Failure & Order-Only & 4/7 (57.1\%) & 3/6 (50.0\%) & 7/13 (53.8\%) / 6/13\\
+Required dependency absent or integrity rejected & Incomplete & --- & --- & --- & ---\\
+Empty subject-scoped evidence envelope & Untested & --- & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Across the 13 Docker scenarios in Table~\ref{tab:p1_outcomes} and Figure~\ref{fig:conformance}(c), order-only monitoring drops to 7/13 agreement because local order completion ignores upstream degradation. Those 6/13 false approvals occur on backup stale, privileged drift, restore delay, dependency latency, inventory latency, and payment tamper. At the same time, the business-aware comparator ties the typed contract at 13/13 (0/13 false approvals, hypothetical 95\% Wilson upper bound 0.228), confirming binary outcome parity when business signals are directly inspected. The typed contract's incremental distinction lies in separating Incomplete, Expired, and Conflicting explanations (Table~\ref{tab:p1_outcomes}, left) rather than higher binary outcome accuracy.
+
+\subsection{Longitudinal Stale Exposure, Survival Curves, and Non-Dominance}
+In the 180-drift synthetic scheduler, mean detection delays are 26.14~min (fixed TTL), 7.22~min (15-min periodic polling), and 1.17~min (event-aware), reflecting preset generator delays of 1--2~min with 0/30 benign false-stale triggers. In the first-seed Docker longitudinal run (60 drifts per policy, 10 probe failures each, 10 controls), mean stale exposures are 0.18158~s (fixed TTL), 0.05158~s (periodic polling), and 0.04667~s (event-aware).
+
+Across the primary three-seed Docker evaluation (180 matched drift instances, 540 policy rows), censoring differs substantially across policies. Kaplan--Meier survival curves and 0.7-s RMST intervals appear in Figure~\ref{fig:survival}, while full cohort metrics and drift-family breakdowns are consolidated in Table~\ref{tab:p3_temporal}.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig4.pdf}
+\caption{Kaplan--Meier undetected fractions and $0.7$-s restricted mean time to detection (RMST) across $N=180$ matched three-seed Docker drift instances per policy. (a) Stepwise Kaplan--Meier survival estimates $\widehat{S}_\pi(u)$: Fixed TTL loses all subjects at risk after $0.29161$~s (vertical dashed line), so the dotted tail to $0.7$~s is a carried-forward extrapolation rather than an empirical risk-set estimate. (b) $0.7$-s RMST estimates and $95\%$ row-bootstrap intervals ($300$ resamples): Event-Aware $0.04714$~s $[0.04503, 0.04941]$, Periodic Polling $0.05719$~s $[0.05310, 0.06204]$, and Fixed TTL $0.35084$~s $[0.29249, 0.40351]$ (including the carried-forward tail).}
+\label{fig:survival}
+\end{figure*}
+
+\begin{table*}[ht!]
+\caption{Three-seed Docker longitudinal summaries ($N=180$ matched drifts/policy) and within-family paired exposure contrasts.}
+\label{tab:p3_temporal}
+\centering\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrrr|lrrrr@{}}
+\toprule
+\multicolumn{6}{c|}{Policy Cohort Summaries (Horizon $H=0.7$~s)} & \multicolumn{5}{c}{Paired Event-Minus-Poll by Drift Family ($n=30$ each)}\\
+Policy & Events & Censored & Obs. Delay (s) & Exposure (s) & RMST (s) & Drift Family & Event & Poll & Tie & Mean $D$ (s)\\
+\midrule
+Fixed TTL & 73/180 & 107 (59.44\%) & 0.09909 & 0.12341 & 0.35084* & Configuration & 21 & 7 & 2 & $-0.02188$\\
+Periodic Polling & 139/180 & 41 (22.78\%) & 0.05057 & 0.05119 & 0.05719 & Identity & 20 & 6 & 4 & $-0.01732$\\
+Event-Aware & 166/180 & 14 (7.78\%) & 0.04675 & 0.04536 & 0.04714 & Deployment & 19 & 8 & 3 & $-0.01220$\\
+--- & --- & --- & --- & --- & --- & Dependency & 19 & 10 & 1 & $-0.00836$\\
+--- & --- & --- & --- & --- & --- & Backup & 15 & 13 & 2 & $-0.00355$\\
+--- & --- & --- & --- & --- & --- & Clock & 4 & 24 & 2 & $+0.02833$\\
+\bottomrule
+\multicolumn{11}{@{}l}{\footnotesize *Fixed-TTL risk set is empty after $0.29161$~s; RMST $0.35084$~s includes last-level survival carried forward to $0.7$~s.}
+\end{tabular}
+\end{table*}
+
+As reported in Figure~\ref{fig:survival} and Table~\ref{tab:p3_temporal}, event-aware observation detects 166/180 drifts (7.78\% censored) with mean stale exposure 0.04536~s. That exposure is an 11.4\% reduction ($-0.00583$~s) relative to periodic polling (139/180 detected, 22.78\% censored, exposure 0.05119~s). The same schedule yields a 63.2\% reduction relative to fixed TTL (73/180 detected, 59.44\% censored, exposure 0.12341~s). Conditional uncensored delays (0.04675~s, 0.05057~s, 0.09909~s) exclude censored injections and must not be mixed with full-cohort exposure. On the Kaplan--Meier curve in Figure~\ref{fig:survival}(a), fixed TTL loses the final subject at risk at 0.29161~s (remaining survival 0.40147 after the last observed event at 0.19951~s). Carrying that plateau to 0.7~s yields 0.35084~s RMST, which therefore reflects a carry-forward convention rather than an empirically observed 0.7-s population mean.
+
+As shown in Figure~\ref{fig:paired}, lower aggregate exposure does not imply pairwise dominance, matching Lemma~\ref{lem:delay}. Across the 180 matched triplets, event-aware exposure is strictly shorter in 98/180 pairs and tied in 14/180 pairs, yet periodic polling is strictly earlier in 68/180 pairs (37.8\%).
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig5.pdf}
+\caption{Paired Event-Aware versus Periodic Polling stale exposure distribution across $N=180$ matched three-seed Docker drift instances. (a) Sorted paired differences $D_i = X_{i,e} - X_{i,p}$: Event-Aware is shorter in $98/180$ pairs and tied in $14/180$ pairs (mean $-0.00583$~s), while Periodic Polling is strictly earlier in $68/180$ pairs, confirming empirical non-dominance. (b) Empirical cumulative distributions of horizon-truncated stale exposure $X^{\mathrm{exp}}_\pi$ across Event-Aware (mean $0.04536$~s), Periodic Polling ($0.05119$~s), and Fixed TTL ($0.12341$~s).}
+\label{fig:paired}
+\end{figure*}
+
+Disaggregating paired contrasts across the six drift families in Figure~\ref{fig:drifts}(a) and Table~\ref{tab:p3_temporal} exposes the structural mechanism behind this non-dominance. Event-aware monitoring yields lower mean exposure across five families: Configuration ($-0.02188$~s, 21/7/2), Identity ($-0.01732$~s, 20/6/4), Deployment ($-0.01220$~s, 19/8/3), Dependency ($-0.00836$~s, 19/10/1), and Backup ($-0.00355$~s, 15/13/2). Conversely, Clock drift reverses the trend ($+0.02833$~s, polling earlier in 24/30 pairs) because the clock-drift notification delay exceeds half the polling period, matching Equation~\eqref{eq:eventcompare}. Across the three seeds (20261033--20261035) in Figure~\ref{fig:drifts}(b), censoring ordering remains consistent (3.3\%--11.7\% event-aware, 18.3\%--26.7\% periodic polling, and 56.7\%--61.7\% fixed TTL).
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig6.pdf}
+\caption{Within-family paired exposure contrasts and three-seed censoring stability across $540$ policy rows ($180$ drift instances $\times$ 3 policies). (a) Mean paired difference $D$ across six drift families ($n=30$ pairs each, annotated as Event-earlier / Poll-earlier / Tie): Event-Aware lowers mean exposure on Configuration ($-0.02188$~s), Identity ($-0.01732$~s), Deployment ($-0.01220$~s), Dependency ($-0.00836$~s), and Backup ($-0.00355$~s), whereas Clock drift reverses to favor Periodic Polling in $24/30$ pairs ($+0.02833$~s). (b) Right-censored fractions across seeds $20261033$, $20261034$, and $20261035$: Event-Aware $3.3\%$--$11.7\%$, Periodic Polling $18.3\%$--$26.7\%$, and Fixed TTL $56.7\%$--$61.7\%$.}
+\label{fig:drifts}
+\end{figure*}
+
+\subsection{Negative Controls and Exploratory Cox Diagnostics}
+Across benign negative controls (30 synthetic, 10 first-seed Docker, and 30 three-seed Docker records), every evaluated policy recorded zero false stale invalidations (0/30 in each full cohort). That result confirms that benign metadata changes without contract drift do not trigger false expiry. In the exploratory Cox regression of Equation~\eqref{eq:cox}, hazard ratios relative to fixed TTL were 8.73 (95\% Wald interval [5.96, 12.80]) for periodic polling and 14.65 ([9.82, 21.85]) for event-aware observation. However, Schoenfeld residual correlations with log time ($-0.162$ for periodic polling and $+0.348$ for event-aware across 378 events) indicate non-proportional hazards, reinforcing that nonparametric cohort exposures and paired contrasts remain primary.
+
+\subsection{Public CISA KEV Vulnerability-Window Drift}
+To evaluate temporal scheduling beyond compressed local containers, the CISA KEV cohort tracks 1,815 real vulnerability remediation deadlines across four statutory window strata and ransomware classifications, as summarized in Figure~\ref{fig:kev} and Table~\ref{tab:kev}.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig7.pdf}
+\caption{Public CISA KEV remediation-window drift evaluation ($N=1{,}815$ CVEs, catalog 2026.12.07, kept nonpooled from Docker cohorts). (a) 21-day RMST detection delay with 95\% bootstrap intervals: Event-Aware $1.12782$~days $[1.11460, 1.14490]$ ($0.06\%$ overdue) versus Weekly Polling $5.11130$~days $[5.04738, 5.17190]$ ($9.04\%$ overdue) and Monthly Fixed TTL $15.40165$~days $[15.14160, 15.69091]$ ($41.16\%$ overdue). (b) Statutory overdue censoring by remediation window: urgent $\le 7$-day windows account for $164/164$ ($72.57\%$) Weekly Polling misses and $93.36\%$ Monthly TTL misses, while three Sunday disclosures still favor Monday-anchored polling.}
+\label{fig:kev}
+\end{figure*}
+
+\begin{table*}[ht!]
+\caption{Public CISA KEV temporal drift summary ($N=1{,}815$ CVEs) across overall cohort, statutory window strata, and ransomware labels.}
+\label{tab:kev}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrr|lrrrr@{}}
+\toprule
+\multicolumn{5}{c|}{Cohort Policy Metrics ($N=1{,}815$)} & \multicolumn{5}{c}{Paired Event-Minus-Poll by Stratum / Ransomware}\\
+Policy & Overdue & Exp.\ (d) & 21d RMST & 30d RMST & Group ($n$) & Ev/Po/Tie & Mean $D$ (d) & Poll Ov. & TTL Ov.\\
+\midrule
+Fixed TTL (30 d) & 747 (41.16\%) & 14.0402 & 15.4017 & 17.8854 & Window $\le 7$ d (226) & 216/3/7 & $-1.4823$ & 72.57\% & 93.36\%\\
+Weekly Poll (7 d) & 164 (9.04\%) & 4.8771 & 5.1113 & 5.1113 & Window 8--14 d (300) & 300/0/0 & $-3.8233$ & 0.00\% & 75.00\%\\
+Event-Aware & 1 (0.06\%) & 1.1273 & 1.1278 & 1.1278 & Window 15--21 d (1,025) & 1,025/0/0 & $-4.1668$ & 0.00\% & 30.34\%\\
+--- & --- & --- & --- & --- & Window $>21$ d (264) & 264/0/0 & $-3.9886$ & 0.00\% & 0.00\%\\
+--- & --- & --- & --- & --- & Ransom.\ Known (362) & 358/0/4 & $-3.9862$ & 4.42\% & 34.25\%\\
+--- & --- & --- & --- & --- & Ransom.\ Unknown (1,453) & 1,447/3/3 & $-3.6910$ & 10.19\% & 42.88\%\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Across all 1,815 CVEs, Event-Aware observation limits mean due-date exposure to $1.12727$~days ($0.06\%$ overdue censoring, $1/1{,}815$). By comparison, Weekly Polling records $4.87713$~days ($9.04\%$ overdue, $164/1{,}815$) and Monthly Fixed TTL records $14.04022$~days ($41.16\%$ overdue, $747/1{,}815$). The overall paired difference is $-3.74986$~days (95\% bootstrap CI $[-3.82204, -3.67989]$~days, Wilcoxon signed-rank $p = 1.21 \times 10^{-299}$). Annual paired differences stay negative across every catalog year from 2021 to 2026, spanning $-2.45921$~days in 2026 to $-4.48387$~days in 2024 (all $p \le 3.48 \times 10^{-56}$). Consistent with Equation~\eqref{eq:eventcompare} and Lemma~\ref{lem:delay}, Event-Aware detection is earlier in $1{,}805/1{,}815$ CVEs and tied in $7/1{,}815$. Weekly Polling still detects drift earlier in $3/1{,}815$ urgent $\le 7$-day pairs (\texttt{CVE-2026-88779} on Sunday 2026-10-04, plus \texttt{CVE-2026-88772} and \texttt{CVE-2026-88771} on Sunday 2026-09-27). In those pairs, weekend-delayed event triage ($2.0$~days) lags the Monday morning poll ($1.0$~day). A sensitivity grid across polling periods $h \in \{1, 3, 7, 14\}$~days and event base delays $d_{\mathrm{base}} \in \{0.25, 1.0, 2.0, 3.0\}$~days sharpens the regime crossover. Event-Aware shortens exposure across all $h=7$~days and $h=14$~days schedules ($-1.8320$ to $-7.8174$~days). Conversely, daily polling ($h=1$~day, $1.0000$~day exposure) outperforms Event-Aware whenever $d_{\mathrm{base}} \ge 1.0$~day ($+0.12727$~days at $d_{\mathrm{base}}=1.0$~day). Similarly, $3$-day polling ($1.8275$~days) outperforms Event-Aware when $d_{\mathrm{base}} \ge 2.0$~days ($+0.29587$~days at $d_{\mathrm{base}}=2.0$~days).
+
+\section{Scope, Validity Boundaries, and Conclusion}\label{sec:conclusion}
+\subsection{Scope, Assumptions, and Validity Boundaries}
+All formal guarantees and empirical findings are bounded by five explicit scope conditions consolidated in Table~\ref{tab:boundaries}. First, under trusted clock and telemetry honesty, admission checks in Equation~\eqref{eq:admission} authenticate configured fields without protecting against distributed clock skew, signed replay, or compromised evidence producers. Hidden world outcomes remain indistinguishable under Proposition~\ref{prop:indistinguishable}. Second, regarding synthetic, curated, and public calendar populations, semantic fixtures, 400 adversarial perturbations, 13 Docker business scenarios, and 180 drift schedules use constructed or generator-injected ground truth. Non-dependency drift families in Docker also rely predominantly on runner-emitted signals. Meanwhile, the 1,815 CISA KEV traces evaluate statutory remediation-window schedules under modeled policy delays rather than live enterprise SIEM agent telemetry. Third, on censoring, tail extension, and non-independent seeds, Fixed-TTL RMST (0.35084~s) carries last-level survival past risk-set exhaustion at 0.29161~s. Because three generator seeds share one architecture, row-bootstrap intervals do not quantify independent-site population variance, and Cox proportional hazards remain unverified. Fourth, concerning comparator parity and unmeasured assessor utility, business-aware thresholding ties the typed contract on all 13 Docker binary outcomes. Closest published systems were not reimplemented as executable baselines, and structural separation of Incomplete, Expired, and Conflicting states was not tested in human-assessor trials. Fifth, for complexity and partial reproducibility, Equation~\eqref{eq:evalcomplexity} and Equation~\eqref{eq:affected} state analytical complexity without measured production latency or network/cryptographic overhead. Engine execution branches outside the finite strict-composition and longitudinal drift benchmarks remain untested.
+
+\begin{table*}[ht!]
+\caption{Consolidated scope, underlying assumptions, and empirical validity boundaries.}
+\label{tab:boundaries}
+\centering\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\toprule
+Boundary Axis & What Is Established in Protocol & What Remains Outside Tested Scope\\
+\midrule
+Telemetry \& Clock & Deterministic admission under configured checks and synchronized clock & Compromised producers, signed replay, distributed clock skew\\
+Populations \& Labels & Exact semantic (8/8, 400/400) and local Docker (13/13) conformance & Independent enterprise fleets, unseen zero-day attack prevalence\\
+Survival \& RMST & Nonparametric cohort exposure (0.04536 vs. 0.05119~s) and censoring counts & Population-level TTL RMST past 0.29161~s; proportional hazards\\
+Baselines \& Utility & Parity (13/13) vs. business-aware; gain (13/13 vs. 7/13) vs. order-only & Experimental execution of prior 2026 frameworks; human assessor utility\\
+System \& Repro. & Deterministic output reproduction and strict-mode trace checks & Independent end-to-end engine re-execution and live network/CPU cost\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Operational Guidance for Telemetry Engineering}
+Separating validity semantics from observation scheduling clarifies where continuous compliance pipelines require cryptographic attestation versus policy tuning. Typed six-state reporting prevents absent dependencies and stale telemetry from impersonating healthy controls in SIEM/SOAR workflows, while retaining complete reason multisets maintains concurrent diagnostics without altering binary business gates. In operational response routing, mapping Incomplete and Expired states to collector health diagnostics while routing Control Failure to incident remediation and Conflicting to sensor reconciliation avoids misdirected remediation playbooks.
+
+On the temporal side, the 68/180 non-dominance finding and the 24/30 clock-drift reversal demonstrate that event-driven monitors should complement---rather than unconditionally replace---bounded periodic polling whenever notification delays can exceed half the polling interval. Pairing lightweight periodic sweeps (bounding worst-case exposure at $h$) with authenticated event triggers captures fast configuration and identity changes without sacrificing resilience against delayed clock-drift signals or dropped webhooks. Finally, reporting right-censored fractions and matched exposure means alongside uncensored detection latencies prevents monitoring teams from underestimating unresolved stale-assurance windows during capacity or collector outages.
+
+\subsection{Conclusion}
+A two-layer typed evidence-validity contract resolves the ambiguity of binary posture monitoring by separating Affirmative, Incomplete, Control Failure, Expired, Conflicting, and Untested states under subject-scoped admission and acyclic dependency closure. Across semantic, adversarial, and Docker evaluations, typed semantics eliminate unsupported approvals (8/8, 400/400, 13/13), matching a business-aware comparator on binary outcomes while preserving distinct failure reasons. Across 180 matched longitudinal drift instances, event-aware observation cuts mean stale exposure (0.04536~s versus 0.05119~s periodic and 0.12341~s fixed TTL) and censoring (7.78\% versus 22.78\% and 59.44\%). Periodic polling still responds earlier in 68/180 pairs. On 1,815 public CISA KEV timelines, event-aware monitoring lowers overdue censoring to 0.06\% versus 9.04\% weekly and 41.16\% monthly while showing three Sunday-disclosed polling reversals. Taken together, these evaluations establish a deterministic, boundary-explicit specification for continuous security telemetry and define the exact operating conditions under which event-driven invalidation and periodic polling trade off.
+
+\section*{Data and Code Availability}
+Supporting data and code for this study are publicly available at \url{https://github.com/Thien-y1502/assurancelab-tvc-artifact}.
+
+\section*{Declarations}
+Both authors contributed to conceptualization, formal semantics, software verification, visualization, and manuscript preparation. The authors confirm no competing interests. No external funding or human-subjects ethics approval was required. The authors thank anonymous reviewers for constructive comments.
+
+\FloatBarrier
+
+\begin{thebibliography}{99}
+
+\bibitem{NIST2011ISCM}
+K. L. Dempsey, L. A. Johnson, M. A. Scholl, K. M. Stine, A. C. Jones, A. Orebaugh, N. Chawla, and R. Johnston, ``Information security continuous monitoring (ISCM) for federal information systems and organizations,'' National Institute of Standards and Technology, Gaithersburg, MD, USA, NIST SP 800-137, Sep. 2011, doi: 10.6028/NIST.SP.800-137.
+
+\bibitem{NIST2020ISCM}
+K. Dempsey, V. Y. Pillitteri, C. Baer, R. Niemeyer, R. Rudman, and S. Urban, ``Assessing information security continuous monitoring (ISCM) programs: Developing an ISCM program assessment,'' National Institute of Standards and Technology, Gaithersburg, MD, USA, NIST SP 800-137A, May 2020, doi: 10.6028/NIST.SP.800-137a.
+
+\bibitem{Nweke2026Compliance}
+L. O. Nweke and P. K. Yeng, ``Compliance-as-code for AI-driven identity systems: Clause-to-control traceability and machine-readable evidence,'' IEEE Access, vol. 14, pp. 28258--28281, Jan. 2026, doi: 10.1109/ACCESS.2026.3665991.
+
+\bibitem{Lopez2026Evidence}
+S. Lopez-Flores and A. Mu\~noz, ``Evidence-centric certification maintenance under continuous system change,'' Scientific Reports, Oct. 2026, doi: 10.1038/s41598-026-72663-z.
+
+\bibitem{Wen2026Contexts}
+S.-F. Wen, ``A deterministic and governable framework for explicit construction of security assurance contexts,'' Information and Software Technology, vol. 199, Art. no. 108263, Jul. 2026, doi: 10.1016/j.infsof.2026.108263.
+
+\bibitem{Campbell2026Verdicts}
+R. Campbell, ``Runtime cryptographic evidence to bounded assurance verdicts: Deterministic conformance and policy appraisal for SHA-256 and AES-256-GCM,'' Computers, vol. 15, no. 10, Art. no. 659, Sep. 2026, doi: 10.3390/computers15100659.
+
+\bibitem{WenSharma2026Trust}
+S.-F. Wen and A. Sharma, ``Structuring trust: A quantitative and traceable framework for hardware security assurance,'' International Journal of Information Security, vol. 25, no. 4, Jun. 2026, doi: 10.1007/s10207-026-01284-4.
+
+\bibitem{Tasew2026Auditing}
+J. M. Tasew, P. Samal, P. Pakshad, M. Omar, and M. E. Dawson, ``A security control recommender approach with human in the loop for cybersecurity compliance auditing,'' Discover Networks, vol. 2, no. 1, Jun. 2026, doi: 10.1007/s44354-026-00033-2.
+
+\bibitem{Diemert2025Confidence}
+S. Diemert, C. Shortt, and J. H. Weber, ``How do practitioners gain confidence in assurance cases?,'' Information and Software Technology, vol. 185, Art. no. 107767, May 2025, doi: 10.1016/j.infsof.2025.107767.
+
+\bibitem{Odu2025Case}
+O. Odu, A. B. Belle, S. Wang, S. Kpodjedo, T. C. Lethbridge, and H. Hemmati, ``Automatic instantiation of assurance cases from patterns using large language models,'' Journal of Systems and Software, vol. 222, Art. no. 112353, Jan. 2025, doi: 10.1016/j.jss.2025.112353.
+
+\bibitem{Ali2025Reliability}
+M. Ali, A. Ullah, Md. R. Islam, and R. Hossain, ``Assessing of software security reliability: Dimensional security assurance techniques,'' Computers \& Security, vol. 150, Art. no. 104230, Nov. 2024, doi: 10.1016/j.cose.2024.104230.
+
+\bibitem{Murphy2026SPL}
+L. Murphy, T. Viger, A. Di Sandro, A. Babikian, and M. Chechik, ``Assurance case development for evolving software product lines: A formal approach,'' Formal Aspects of Computing, vol. 38, no. 2, pp. 1--62, Feb. 2026, doi: 10.1145/3796233.
+
+\bibitem{Briliyant2026IoT}
+O. Briliyant, A. Javed, and Y. Cherdantseva, ``Systematization of human-centered continuous audit for IoT security compliance,'' Journal of Cybersecurity, vol. 12, no. 1, Art. no. tyag021, Jan. 2026, doi: 10.1093/cybsec/tyag021.
+
+\bibitem{Benghename2026Rail}
+Y. Benghename, A. Lounis, and M. Sallak, ``Safety--cybersecurity co-assurance in railway cyber-physical systems: A structured review and maturity assessment,'' IEEE Access, vol. 14, pp. 94933--94959, Jan. 2026, doi: 10.1109/ACCESS.2026.3704352.
+
+\bibitem{Krishnan2026Trust}
+V. Krishnan and C. S. Sreeja, ``Provably adaptive trust dynamics in context-aware zero-trust systems: A formal framework for continuous verification,'' IEEE Access, vol. 14, pp. 77839--77878, Jan. 2026, doi: 10.1109/ACCESS.2026.3695458.
+
+\bibitem{Mao2025Zero}
+Y. Mao, W. Fu, Y. Zhao, Z. Yuan, Z. Sun, and Y. Zhao, ``A zero-trust access control model based on attribute and dynamic trust evaluation for cloud environments,'' Symmetry, vol. 17, no. 12, Art. no. 2059, Dec. 2025, doi: 10.3390/sym17122059.
+
+\bibitem{Zhang2026Runtime}
+H. Zhang, T. Zhu, W. Liu, and Y. Zhang, ``Runtime integrity assurance and self-healing recovery for roadside edge infrastructure in connected transportation,'' Journal of King Saud University - Computer and Information Sciences, vol. 38, no. 7, Aug. 2026, doi: 10.1007/s44443-026-01211-6.
+
+\bibitem{Song2025Multisource}
+Y. Song et al., ``A multi-source log semantic analysis-based attack investigation approach,'' Computers \& Security, vol. 150, Art. no. 104303, Jan. 2025, doi: 10.1016/j.cose.2024.104303.
+
+\bibitem{Suarez2025Attack}
+M. Suarez-Roman and J. Tapiador, ``Attack structure matters: Causality-preserving metrics for provenance-based intrusion detection systems,'' Computers \& Security, vol. 157, Art. no. 104578, Jul. 2025, doi: 10.1016/j.cose.2025.104578.
+
+\bibitem{Cui2026MGDA}
+M. Cui et al., ``MGDA: A provenance graph-based framework for threat detection and attack scenario reconstruction,'' Computer Networks, vol. 274, Art. no. 111806, Oct. 2025, doi: 10.1016/j.comnet.2025.111806.
+
+\bibitem{An2026CSC}
+N. An et al., ``CSCProv: Causal-semantic consistent provenance graph compression for attack detection,'' Cybersecurity, vol. 9, no. 1, Sep. 2026, doi: 10.1186/s42400-026-00648-6.
+
+\bibitem{Chen2026Motif}
+C. Chen et al., ``MotifTrace: Multi-stage attack investigation via automated stage discovery and path reconstruction on provenance graphs,'' Cybersecurity, vol. 9, no. 1, Oct. 2026, doi: 10.1186/s42400-026-00651-x.
+
+\bibitem{SDN2025Provenance}
+V. Dam, F. T. Jaigirdar, K. K. Karmakar, and A. Anwar, ``Security-aware data provenance for multi-domain software-defined networks,'' Computers \& Security, vol. 159, Art. no. 104677, Sep. 2025, doi: 10.1016/j.cose.2025.104677.
+
+\bibitem{TuanMeesad2025Scheduling}
+Nguyen Minh Tuan and P. Meesad, ``Enhancing web crawling efficiency with adaptive scheduling algorithms and ChatGPT integration,'' Lecture Notes in Networks and Systems, pp. 393--402, Oct. 2025, doi: 10.1007/978-3-031-98697-0\_25.
+
+\bibitem{TuanVanSon2025Paging}
+Nguyen Minh Tuan, C. V. Van, and N. H. Son, ``A practical evaluation of paging algorithm smoothness: Trade-offs between competitiveness and stability,'' in Proc. 10th Int. Conf. Cloud Comput. Internet Things (CCIOT), pp. 53--60, Nov. 2025, doi: 10.1145/3785520.3785528.
+
+\bibitem{VanTuan2025Detection}
+C. V. Van and Nguyen Minh Tuan, ``Optimizing detection tasks with PySwarms: Applications of paging algorithms,'' in Proc. 10th Int. Conf. Cloud Comput. Internet Things (CCIOT), pp. 70--74, Nov. 2025, doi: 10.1145/3785520.3785530.
+
+\bibitem{slotguard26}
+N. M. Tuan, P. Meesad, B. P. Hung, and M. Maliyaem, ``SLOT-GUARD-LRU: A Smoothing-Aware Page Replacement Policy for Heterogeneous Slot-Based Caches,'' Lecture Notes in Networks and Systems, pp. 88--98, 2026, doi: \url{10.1007/978-3-032-28048-0_9}.
+
+\bibitem{fedpuc26}
+N. M. Tuan and B. P. Hung, ``FedPUC: Support-Adaptive Perturbed Summary Communication for Model-Heterogeneous Federated Learning,'' 2026 10th International Conference on I-SMAC (IoT in Social, Mobile, Analytics and Cloud) (I-SMAC), pp. 798--803, 2026, doi: 10.1109/i-smac70384.2026.11747489.
+
+\bibitem{waveprior26}
+N. M. Tuan and B. P. Hung, ``Failure boundaries of a rigid wave prior in operator learning: a controlled study of retarded--dispersion attention,'' Machine Learning for Computational Science and Engineering, vol. 2, no. 2, p. 65, 2026, doi: 10.1007/s44379-026-00111-w.
+
+\bibitem{Kaplan1958}
+E. L. Kaplan and P. Meier, ``Nonparametric estimation from incomplete observations,'' Journal of the American Statistical Association, vol. 53, no. 282, pp. 457--481, Jun. 1958, doi: 10.1080/01621459.1958.10501452.
+
+\bibitem{Cox1972}
+D. R. Cox, ``Regression models and life-tables,'' Journal of the Royal Statistical Society Series B (Statistical Methodology), vol. 34, no. 2, pp. 187--202, Jan. 1972, doi: 10.1111/j.2517-6161.1972.tb00899.x.
+
+\bibitem{Wilson1927}
+E. B. Wilson, ``Probable inference, the law of succession, and statistical inference,'' Journal of the American Statistical Association, vol. 22, no. 158, p. 209, Jun. 1927, doi: 10.1080/01621459.1927.10502953.
+
+\end{thebibliography}
+
+\end{document}
